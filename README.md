@@ -45,7 +45,7 @@ Ask in a new session, in an empty directory:
 | Prompt | Expected |
 | --- | --- |
 | "I need to spread HTTPS traffic across three Gcore VMs. What do I use and where are the docs?" | Loads `gcore`, names Load Balancers, reads its gotchas, cites `docs.gcore.com` pages. |
-| "Write Terraform for a Gcore VM in a private network behind a load balancer." | Loads `gcore-cloud` and creates the resources in dependency order. |
+| "Create a Gcore VM in a private network behind a load balancer." | Loads `gcore-cloud` and creates the resources in dependency order. |
 | "Put example.com behind Gcore CDN." | Loads `gcore-cdn`. |
 | "Move my DNS zone to Gcore." | Loads `gcore-dns`. |
 | "Does Gcore have a Terraform resource for Managed PostgreSQL?" | Says there is none yet and points to the API. |

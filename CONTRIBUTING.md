@@ -54,4 +54,4 @@ python3 scripts/validate.py --links
 
 ## Adding a skill
 
-Add a skill of its own only for a procedure with steps, such as a migration or a deployment. A product that needs only pointers to its docs belongs in the `gcore` references. Skills live flat under `skills/`; prefix the name with the product, such as `gcore-cdn` or `gcore-dns`.
+Add a skill of its own only for a procedure with steps, such as a migration or a deployment. Keep a procedure tool-neutral: give the order and the guide for each step, and leave Terraform resources to the product's `configuration.md`. A product that needs only pointers to its docs belongs in the `gcore` references. Skills live flat under `skills/`; prefix the name with the product, such as `gcore-cdn` or `gcore-dns`.
