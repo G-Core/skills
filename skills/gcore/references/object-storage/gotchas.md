@@ -7,7 +7,7 @@ Read the linked page before applying a fix.
 | Secret key not available after creating an access key | It is returned only at creation; store it then. [S3 access keys](https://docs.gcore.com/storage/manage-object-storage/manage-s3-access-keys.md) |
 | Choosing read-only keys or changing key permissions | Read-only keys exist on S3 Standard only; permissions are fixed at creation. [S3 access keys](https://docs.gcore.com/storage/manage-object-storage/manage-s3-access-keys.md) |
 | Enabling Object Lock | Only at bucket creation; works over S3, not the Gcore API; not supported on S3 Fast. [Object Lock](https://docs.gcore.com/storage/manage-object-storage/protect-objects-with-object-lock.md) |
-| 403 on a bucket or file | Private by default; set a public-read ACL. [4xx errors](https://docs.gcore.com/storage/4xx-errors-how-to-solve-storage-issues.md) |
+| 403 on a bucket or file | Private by default. Check credentials and intended access; set a public-read ACL only for public content. [4xx errors](https://docs.gcore.com/storage/4xx-errors-how-to-solve-storage-issues.md) |
 | Naming a bucket | The name appears in public object URLs; keep secrets out of it. [Managing buckets](https://docs.gcore.com/storage/manage-object-storage/manage-buckets-via-the-control-panel.md) |
 | Deleting a storage | Permanently removes all buckets and objects. [Create and manage a storage](https://docs.gcore.com/storage/create-an-s3-or-sftp-storage.md) |
 | Private bucket as CDN origin | Supports Standard storage only. [Storage as a CDN origin](https://docs.gcore.com/storage/use-storage-as-the-origin-for-your-cdn-resource.md) |

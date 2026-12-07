@@ -35,7 +35,11 @@ Delegation status (step 4). Once NS records resolve to Gcore, query the migrated
 
 ## Undo
 
-Remove the resource block and apply; Terraform deletes the zone ([zone page](https://docs.gcore.com/dns/manage-a-dns-zone.md)). If DNSSEC is on, remove the DS record at the registrar before disabling it ([DNSSEC](https://docs.gcore.com/dns/getting-started-with-dnssec.md)).
+In this order, so the domain never points at deleted data:
+
+1. If DNSSEC is on, remove the DS record at the registrar and wait for its TTL to expire, then disable DNSSEC ([DNSSEC](https://docs.gcore.com/dns/getting-started-with-dnssec.md)).
+2. Point the nameservers at the registrar back to the previous provider and confirm they resolve there.
+3. Only then remove the resource block and apply; Terraform deletes the zone ([zone page](https://docs.gcore.com/dns/manage-a-dns-zone.md)).
 
 ## Do not
 
