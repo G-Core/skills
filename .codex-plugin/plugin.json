@@ -1,0 +1,24 @@
+{
+  "name": "gcore",
+  "version": "0.2.0",
+  "description": "Choose, build on and operate Gcore products: product map with Cloud, CDN and DNS skills",
+  "author": { "name": "Gcore", "url": "https://gcore.com" },
+  "homepage": "https://docs.gcore.com",
+  "license": "Apache-2.0",
+  "keywords": ["gcore", "cloud", "cdn", "dns", "fastedge", "terraform", "edge"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Gcore",
+    "shortDescription": "Gcore product map and skills.",
+    "longDescription": "A map from what you need to the Gcore product that does it, with links to the current guide, API reference and Terraform resource, plus step-by-step skills for Cloud, CDN and DNS.",
+    "developerName": "Gcore",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://docs.gcore.com",
+    "defaultPrompt": [
+      "Which Gcore product fits this workload?",
+      "Put this site behind Gcore CDN with Terraform.",
+      "Move my DNS zone to Gcore."
+    ]
+  }
+}
