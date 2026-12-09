@@ -12,7 +12,7 @@ Order for hosting a zone on Gcore, and for the optional features after it. Produ
 - API token in `GCORE_API_KEY`: [authentication](https://docs.gcore.com/developer-tools/rest-api/authentication.md).
 - DNS zones are account-wide; no project or region ([zone page](https://docs.gcore.com/dns/manage-a-dns-zone.md)).
 - Tool: the order below holds for any tool. [DNS API](https://docs.gcore.com/api-reference/dns.md); Terraform resources are listed in `references/dns/configuration.md` of the `gcore` skill.
-- Moving from another provider: read [Cloudflare migration](https://docs.gcore.com/dns/migrate-from-cloudflare.md) first. It lowers record TTLs before the cutover. If DNSSEC is on at the old provider, disable it there, remove the DS record at the registrar and wait for the DS TTL to expire before step 3.
+- Moving from another provider: read [Cloudflare migration](https://docs.gcore.com/dns/migrate-from-cloudflare.md) first. It lowers record TTLs before the cutover. If DNSSEC is on at the old provider, remove the DS record at the registrar and wait for its TTL to expire, then turn signing off there, all before step 3.
 
 ## Procedure
 

@@ -13,5 +13,5 @@ Read the linked page before applying a fix.
 | Weight or location metadata has no effect | Ignored unless the matching pickers are added. [Dynamic response](https://docs.gcore.com/dns/dns-records/configure-weight-balancing-and-geobalancing.md) |
 | Creating more than one dynamic record set | Needs a paid plan. [Advanced interface mode](https://docs.gcore.com/dns/dns-records/manage-dns-records-advanced-interface-mode-with-balancing.md) |
 | Nameserver change not visible yet | Can take up to 24 hours to propagate. [Getting started](https://docs.gcore.com/dns/manage-a-dns-zone.md) |
-| Migrating from another DNS provider | Before switching nameservers, disable DNSSEC at the old provider, remove the DS record and wait for its TTL. Only DNS records migrate. [Migrate from Cloudflare](https://docs.gcore.com/dns/migrate-from-cloudflare.md) |
+| Migrating from another DNS provider | Before switching nameservers, remove the DS record at the registrar, wait for its TTL, then turn DNSSEC off at the old provider. Only DNS records migrate. [Migrate from Cloudflare](https://docs.gcore.com/dns/migrate-from-cloudflare.md) |
 | Writing record `content` in Terraform | Each record parameter is a separate array element. [`gcore_dns_zone_rrset`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/dns_zone_rrset.md) |
