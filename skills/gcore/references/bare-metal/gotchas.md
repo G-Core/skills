@@ -15,3 +15,4 @@ Read the linked page before applying a fix.
 | Connecting to a Windows server | It cannot use SSH; use RDP or the console. [Connect via SSH](https://docs.gcore.com/cloud/bare-metal-servers/connect-to-your-bare-metal-server-via-ssh.md) |
 | SSH to a private-interface-only server | It needs a floating IP for SSH. [Connect via SSH](https://docs.gcore.com/cloud/bare-metal-servers/connect-to-your-bare-metal-server-via-ssh.md) |
 | Uploading a custom image for Bare Metal | It must use UEFI firmware. [Upload a custom image](https://docs.gcore.com/cloud/images/upload-an-image-to-the-storage.md) |
+| Using a virtual or custom MAC, for example for CARP or VRRP | Supported only on Bare Metal servers connected to private networks; put that interface on a private network. [Networks](https://docs.gcore.com/cloud/networking/create-and-manage-a-network.md) |

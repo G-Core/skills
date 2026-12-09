@@ -6,7 +6,7 @@ Read the linked page before applying a fix.
 | --- | --- |
 | Adding a CNAME at the zone apex alongside other records | An apex CNAME cannot coexist with other record types except NS and SOA; creating it returns HTTP 409. [CNAME flattening](https://docs.gcore.com/dns/dns-records/specify-cname-at-root.md) |
 | Adding a PTR record | PTR goes only in a reverse zone, and the IP address provider must delegate that zone to Gcore. [PTR record and reverse zone](https://docs.gcore.com/dns/dns-records/set-up-a-ptr-record-and-reverse-dns-zone.md) |
-| Disabling DNSSEC in Gcore | Remove the DS record at the registrar first, or resolvers fail validation. [DNSSEC](https://docs.gcore.com/dns/getting-started-with-dnssec.md) |
+| Disabling DNSSEC in Gcore, or it returns `409 Conflict` | Remove the DS record at the registrar and wait for its TTL to expire first; otherwise the API refuses, or resolvers fail validation. [DNSSEC](https://docs.gcore.com/dns/getting-started-with-dnssec.md) |
 | Replacing a record set with PUT | It overwrites all of it; fetch current records and TTL first. [CDN integration](https://docs.gcore.com/dns/dns-records/advanced-managing/cdn-integration.md) |
 | Using CDN integration on a record | Works for A and AAAA records only. [CDN integration](https://docs.gcore.com/dns/dns-records/advanced-managing/cdn-integration.md) |
 | Setting up healthchecks | Apply to A, AAAA and CNAME records only; if all checks fail, all records are returned. [DNS Healthchecks](https://docs.gcore.com/dns/dns-failover/configure-and-use-dns-failover.md) |

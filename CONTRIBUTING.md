@@ -34,7 +34,7 @@ Link docs pages in their Markdown form (`https://docs.gcore.com/<path>.md`) and 
 | Check | Limit |
 | --- | --- |
 | `SKILL.md` | 8,000 bytes; 16,000 for `gcore`, which holds the need map |
-| Each reference file | 2,500 bytes |
+| Each reference file | 2,500 bytes; 4,000 for `gotchas.md` |
 | Files per product | all five present |
 | Fenced code blocks | none |
 | Local links and `#anchors` | must resolve |

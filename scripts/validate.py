@@ -23,6 +23,7 @@ STRICT = {"gcore", "gcore-cloud", "gcore-cdn", "gcore-dns"}
 MAX_SKILL_BYTES = 8_000
 MAX_ROUTER_BYTES = 16_000  # skills/gcore/SKILL.md holds the need-to-product map
 MAX_REFERENCE_BYTES = 2_500
+MAX_GOTCHAS_BYTES = 4_000  # one short row per real failure; the file users gain most from
 REFERENCE_FILES = {"README.md", "api.md", "configuration.md", "patterns.md", "gotchas.md"}
 MAX_DESCRIPTION = 1024
 
@@ -144,7 +145,7 @@ def check_skills():
                 err(product, f"missing {', '.join(sorted(missing))}")
         for md in sorted(skill.parent.rglob("*.md")):
             body = md.read_text()
-            limit = MAX_REFERENCE_BYTES
+            limit = MAX_GOTCHAS_BYTES if md.name == "gotchas.md" else MAX_REFERENCE_BYTES
             if md == skill:
                 limit = MAX_ROUTER_BYTES if plugin == "gcore" else MAX_SKILL_BYTES
             if len(body.encode()) > limit:

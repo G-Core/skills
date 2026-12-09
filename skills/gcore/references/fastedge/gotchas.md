@@ -13,3 +13,4 @@ Read the linked page before applying a fix.
 | Viewing or deleting a secret | A saved value cannot be viewed again; a secret assigned to an app cannot be deleted until removed from it. [Secrets Manager](https://docs.gcore.com/fastedge/secrets-manager/manage-secrets.md) |
 | Deleting an app | Permanent; its linked secrets and stores remain. [Application management](https://docs.gcore.com/fastedge/manage-apps.md) |
 | Choosing between cache and Edge Storage | Cache is local to one location and evictable; Edge Storage is replicated and eventually consistent. [How it works](https://docs.gcore.com/fastedge/kv-stores/how-it-works.md) |
+| Slots disappear after updating a secret | `PUT` replaces the whole slot list and permanently removes slots not sent; `PATCH` changes only the slots listed. [Slots](https://docs.gcore.com/fastedge/secrets-manager/slots.md) |

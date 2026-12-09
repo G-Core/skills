@@ -17,3 +17,4 @@ Read the linked page before applying a fix.
 | Deleting a secret used by a listener | In use: replace it on the listener, or delete the listener. [Certificates](https://docs.gcore.com/cloud/networking/load-balancers/add-certificates-to-load-balancer.md) |
 | mTLS between clients and the balancer | Not supported. [mTLS](https://docs.gcore.com/cloud/networking/load-balancers/configure-mtls-authentication.md) |
 | Renaming the logging namespace | Cannot be changed after creation. [Logs](https://docs.gcore.com/cloud/networking/load-balancers/logging-for-load-balancers.md) |
+| Allowed CIDRs are rejected | The CIDR version must match the VIP; an IPv4-only VIP accepts only IPv4 CIDRs. [Create](https://docs.gcore.com/cloud/networking/create-and-configure-a-load-balancer.md) |

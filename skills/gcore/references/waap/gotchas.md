@@ -14,3 +14,5 @@ Read the linked page before applying a fix.
 | Provider rejects an IPv6 value in a firewall rule | Values must be in the canonical lowercase compressed form. [Firewall rule resource](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/waap_domain_firewall_rule.md) |
 | Giving an advanced rule more than one action | An advanced rule takes exactly one action. [Advanced rule resource](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/waap_domain_advanced_rule.md) |
 | A policy override stops suppressing | It goes stale when its target rule is deleted or disabled. [Policy overrides](https://docs.gcore.com/waap/waap-rules/policy-overrides.md) |
+| L7 DDoS events are recorded but nothing is blocked | The domain is in Monitoring mode, which only detects and logs. Check that legitimate traffic will pass, then switch to Protection mode. [L7 DDoS protection](https://docs.gcore.com/waap/ddos-protection.md) |
+| Adding a message to the Browser validation page | Not possible; every other response page takes a message. [Response pages](https://docs.gcore.com/waap/response-pages/create-custom-response-pages.md) |
