@@ -37,10 +37,12 @@ Link docs pages in their Markdown form (`https://docs.gcore.com/<path>.md`) and 
 | Each reference file | 2,500 bytes |
 | Files per product | all five present |
 | Fenced code blocks | none |
-| Local links | must resolve |
+| Local links and `#anchors` | must resolve |
+| `docs.gcore.com` links | Markdown form, ending in `.md` |
+| Manifests and frontmatter | fields that agents need to find the plugin and its skills |
 | External links (`--links`) | must return 200 |
 
-Run before opening a pull request:
+Run before opening a pull request (needs `pip install pyyaml`):
 
 ```bash
 python3 scripts/validate.py --links

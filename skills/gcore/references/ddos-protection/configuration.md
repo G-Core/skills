@@ -1,6 +1,6 @@
 # DDoS Protection configuration
 
-No Terraform resource exists for this product. Use the [API](https://docs.gcore.com/api-reference/ddos-protection.md) or the portal.
+No Terraform resource exists for this product. Use the portal, or the [API](https://docs.gcore.com/api-reference/ddos-protection.md), which is an Enterprise feature. One TCP or UDP service without a routable prefix uses [Edge Proxy](https://docs.gcore.com/edge-proxy/how-protection-works.md) instead. Both points: [How DDoS Protection works](https://docs.gcore.com/ddos-protection/about-ddos-protection.md).
 
 Order for Advanced protection of a network, from [Service activation](https://docs.gcore.com/ddos-protection/onboarding-service/service-activation.md):
 

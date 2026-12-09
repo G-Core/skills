@@ -36,7 +36,7 @@ npx skills add G-Core/skills
 gh skill install G-Core/skills
 ```
 
-Both list the skills and ask which to install. Install all four: the procedure skills link into the `gcore` references and to each other.
+Both list the skills and ask which to install. Install all four. Each procedure skill works alone, but it names the `gcore` product references and the other procedures for detail.
 
 ## Try it
 

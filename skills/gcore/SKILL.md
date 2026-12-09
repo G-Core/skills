@@ -10,8 +10,8 @@ A map from what the user needs to the Gcore product that does it. It holds no pr
 ## How to use it
 
 1. Find the row closest to the user's task in the need table. If the user named no product, surface the ones that fit and say why.
-2. Open the product reference. Its `README.md` says when the product fits and where to start. Next to it: `api.md`, `configuration.md` (Terraform and decisions to make), `patterns.md` (common setups) and `gotchas.md`. Read `gotchas.md` before writing anything.
-3. If a skill covers the area (see the list below the table), load it: it has the ordered steps.
+2. Open the product reference. Its `README.md` says when the product fits and where to start. Next to it: `api.md`, `configuration.md` (Terraform and decisions to make), `patterns.md` (common setups) and `gotchas.md`. Read `gotchas.md` before creating or changing anything. If the user only asked which product, guide or API page to use, answer from the row and the reference, and stop here.
+3. To deploy, migrate or remove something in an area a skill covers (see the list below the table), load that skill: it has the ordered steps.
 4. Read the linked guide, API reference or Terraform page, then implement. Gcore changes quickly, so do not rely on memory for parameters, limits or prices.
 
 ## What do you need to do?
@@ -72,11 +72,11 @@ Find the row closest to the task. A product appears in several rows, and a solut
 | Move a domain's DNS from Cloudflare | Managed DNS | You can export the zone file and switch nameservers | [dns](references/dns/patterns.md) |
 | Alias the zone apex to another name | Managed DNS | The apex needs a CNAME; use CNAME flattening | [dns](references/dns/patterns.md) |
 | Send users to the nearest or weighted server | Managed DNS | The record set should use pickers for dynamic answers | [dns](references/dns/patterns.md) |
-| Drop dead servers from DNS answers | Managed DNS | A, AAAA or CNAME records can use healthchecks | [dns](references/dns/patterns.md) |
+| Drop dead servers from DNS answers | Managed DNS | A, AAAA or CNAME records can use healthchecks; if every check fails, all records are returned | [dns](references/dns/patterns.md) |
 | Protect a website or API from attacks | WAAP | The threat is layer 7 traffic; for network-level attacks use DDoS Protection | [waap](references/waap/README.md) |
 | Roll out web protection without blocking real users | WAAP | You want Monitoring mode first, then switch to Protection | [waap](references/waap/patterns.md) |
 | Block or allow specific IPs for a site | WAAP | A firewall rule on the protected domain fits | [waap](references/waap/patterns.md) |
-| Stop volumetric attacks on servers | DDoS Protection | The attack is network-level; for web apps use WAAP | [ddos-protection](references/ddos-protection/README.md) |
+| Stop volumetric attacks on servers | DDoS Protection | The attack is network-level and you have a routable prefix; one TCP or UDP service uses Edge Proxy, web apps use WAAP | [ddos-protection](references/ddos-protection/README.md) |
 | Protect my own network prefix from attacks | DDoS Protection | You will use Advanced protection through a GRE tunnel | [ddos-protection](references/ddos-protection/patterns.md) |
 | Store a TLS certificate for a load balancer | Secrets Manager | HTTPS load balancers must use it; docs cover only this use | [secrets-manager](references/secrets-manager/patterns.md) |
 | Separate teams or environments | Projects and cloud access | Resources need grouping for access control and billing | [projects](references/projects/patterns.md) |
@@ -108,6 +108,6 @@ Load the skill when it is installed; it gives the order to create things in.
 
 - One API token works across products; a few do not accept token authorization, see [IAM gotchas](references/iam/gotchas.md). Tools read it from the `GCORE_API_KEY` environment variable. Never write a token into a file.
 - Cloud resources live in a project and a region; most Cloud calls need both IDs. Terraform and the SDKs read defaults from `GCORE_CLOUD_PROJECT_ID` and `GCORE_CLOUD_REGION_ID`. See [projects](references/projects/README.md).
-- Cloud write operations are asynchronous and return a task to poll. See [asynchronous operations](https://docs.gcore.com/developer-tools/rest-api/async-operations.md).
+- Most Cloud write operations are asynchronous and return a task to poll; a few, such as creating a project, return the resource. See [asynchronous operations](https://docs.gcore.com/developer-tools/rest-api/async-operations.md).
 - A product without a Terraform resource is managed through the API or an SDK. Its `configuration.md` says which applies.
 - For a page not linked here, search the [docs index](https://docs.gcore.com/llms.txt).

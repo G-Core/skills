@@ -4,11 +4,11 @@ The [CDN API reference](https://docs.gcore.com/api-reference/cdn.md) groups endp
 
 | Task | Documentation |
 | --- | --- |
-| Create the hostname, set its origin and options | [CDN resources](https://docs.gcore.com/api-reference/cdn/cdn-resources/get-cdn-resources-list.md) |
+| Create the hostname, set its origin and options | CDN resources: [create](https://docs.gcore.com/api-reference/cdn/cdn-resources/create-cdn-resource.md), [list](https://docs.gcore.com/api-reference/cdn/cdn-resources/get-cdn-resources-list.md) |
 | Group origin servers | [Origins](https://docs.gcore.com/api-reference/cdn/origins/get-origin-groups-list.md) |
 | Override options for one path or file type | [Rules](https://docs.gcore.com/api-reference/cdn/rules/get-rules-list.md) and [rule templates](https://docs.gcore.com/api-reference/cdn/rule-templates/get-rule-templates-list.md) |
 | Apply a fixed bundle of options | [Presets](https://docs.gcore.com/api-reference/cdn/presets/get-presets-list.md) |
-| Upload a certificate or issue a Let's Encrypt one | [SSL certificates](https://docs.gcore.com/api-reference/cdn/ssl-certificates/get-ssl-certificates-list.md) and [Let's Encrypt](https://docs.gcore.com/api-reference/cdn/lets-encrypt-certificates/get-lets-encrypt-certificate-issuing-details.md) |
+| Upload a certificate or issue a Let's Encrypt one | [Add a certificate](https://docs.gcore.com/api-reference/cdn/ssl-certificates/add-ssl-certificate.md), [issue Let's Encrypt](https://docs.gcore.com/api-reference/cdn/lets-encrypt-certificates/issue-lets-encrypt-certificate.md) |
 | Trust a CA for the origin connection | [CA certificates](https://docs.gcore.com/api-reference/cdn/ca-certificates/get-trusted-ca-certificates-list.md) |
 | Delete cached files or preload files | [Tools](https://docs.gcore.com/api-reference/cdn/tools/purge-cache.md) |
 | Check whether a purge finished | [Purge history](https://docs.gcore.com/api-reference/cdn/purge-history/get-purges-history-list.md) |

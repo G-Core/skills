@@ -4,8 +4,8 @@ Inference sits in the [Edge Cloud API reference](https://docs.gcore.com/api-refe
 
 | Task | Page |
 | --- | --- |
-| Deploy, list and change a model deployment | [Everywhere Inference](https://docs.gcore.com/api-reference/cloud/everywhere-inference/list-inference-deployments.md) |
-| Deploy a catalog application | [Everywhere Inference Apps](https://docs.gcore.com/api-reference/cloud/everywhere-inference-apps/list-inference-application-deployments.md) |
+| Deploy, list and change a model deployment | Everywhere Inference: [create](https://docs.gcore.com/api-reference/cloud/everywhere-inference/create-inference-deployment.md), [list](https://docs.gcore.com/api-reference/cloud/everywhere-inference/list-inference-deployments.md) |
+| Deploy a catalog application | Everywhere Inference Apps: [create](https://docs.gcore.com/api-reference/cloud/everywhere-inference-apps/create-inference-application-deployment.md), [list](https://docs.gcore.com/api-reference/cloud/everywhere-inference-apps/list-inference-application-deployments.md) |
 | Read quotas | [Quotas](https://docs.gcore.com/api-reference/cloud/quotas/get-all-quotas.md) |
 | Follow a started operation | [Tasks](https://docs.gcore.com/api-reference/cloud/tasks/list-tasks.md) |
 

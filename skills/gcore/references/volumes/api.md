@@ -4,7 +4,7 @@ The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.
 
 | Task | Page |
 | --- | --- |
-| Create, attach, resize, retype, detach, delete a volume | [Volumes](https://docs.gcore.com/api-reference/cloud/volumes/list-volumes.md) |
+| Create, attach, resize, retype, detach, delete a volume | Volumes: [create](https://docs.gcore.com/api-reference/cloud/volumes/create-volume.md), [list](https://docs.gcore.com/api-reference/cloud/volumes/list-volumes.md) |
 | Copy a volume | [Snapshots](https://docs.gcore.com/api-reference/cloud/snapshots/list-snapshots.md) |
 | Take snapshots on a schedule | [Snapshot schedules](https://docs.gcore.com/api-reference/cloud/snapshot-schedules/list-snapshot-policies.md) |
 | Follow an operation | [Tasks](https://docs.gcore.com/api-reference/cloud/tasks/list-tasks.md) |

@@ -6,6 +6,8 @@
 
 Size and code-block limits apply only to the skills listed in STRICT: the ones
 written as link tables. Copied skills are checked for structure only.
+
+Needs PyYAML: pip install pyyaml
 """
 import json
 import re
@@ -13,6 +15,8 @@ import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 STRICT = {"gcore", "gcore-cloud", "gcore-cdn", "gcore-dns"}
@@ -30,52 +34,104 @@ def err(path, msg):
 
 
 def frontmatter(text):
+    """Return the frontmatter as a dict, None if absent, or an error string."""
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not m:
         return None
-    fields, key = {}, None
-    for line in m.group(1).splitlines():
-        kv = re.match(r"([A-Za-z-]+):\s*(.*)", line)
-        if kv:
-            key = kv.group(1)
-            fields[key] = kv.group(2).strip()
-        elif key and line.startswith(" "):
-            fields[key] += " " + line.strip()
-    return fields
+    try:
+        fields = yaml.safe_load(m.group(1))
+    except yaml.YAMLError as e:
+        return f"invalid YAML frontmatter: {' '.join(str(e).split())}"
+    return fields if isinstance(fields, dict) else "frontmatter is not a mapping"
+
+
+def slug(heading):
+    """Anchor GitHub gives a heading."""
+    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+
+
+def anchors(path):
+    return {slug(h) for h in re.findall(r"^#+\s+(.+?)\s*$", path.read_text(), re.M)}
+
+
+def load_json(rel):
+    path = ROOT / rel
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError) as e:
+        err(path, f"cannot read: {e}")
+        return path, {}
+    if not isinstance(data, dict):
+        err(path, "must be a JSON object")
+        return path, {}
+    return path, data
+
+
+def need(path, data, *keys):
+    for key in keys:
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            err(path, f"missing {key!r}")
 
 
 def check_manifests():
-    for rel in (".claude-plugin/marketplace.json", ".claude-plugin/plugin.json",
-                ".codex-plugin/plugin.json", ".agents/plugins/marketplace.json"):
-        path = ROOT / rel
-        try:
-            json.loads(path.read_text())
-        except (OSError, ValueError) as e:
-            err(path, f"cannot read: {e}")
+    """Fields each agent needs to discover the plugin and its skills."""
+    names = set()
+    for rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+        path, data = load_json(rel)
+        need(path, data, "name", "version", "description")
+        names.add(data.get("name"))
+    skills = data.get("skills")  # Codex has no default skills directory
+    if not isinstance(skills, str) or not list((ROOT / skills).glob("*/SKILL.md")):
+        err(path, f"'skills' {skills!r} must be a directory that holds skills")
+    for rel, where in ((".claude-plugin/marketplace.json", lambda s: s),
+                       (".agents/plugins/marketplace.json", lambda s: (s or {}).get("path"))):
+        path, data = load_json(rel)
+        need(path, data, "name")
+        plugins = data.get("plugins")
+        if not isinstance(plugins, list) or not plugins:
+            err(path, "'plugins' must list at least one plugin")
+            continue
+        for plugin in plugins:
+            if not isinstance(plugin, dict):
+                err(path, "each plugin must be an object")
+                continue
+            need(path, plugin, "name")
+            names.add(plugin.get("name"))
+            try:
+                source = where(plugin.get("source"))
+            except AttributeError:
+                source = None
+            if not isinstance(source, str) or not (ROOT / source).is_dir():
+                err(path, f"plugin source {plugin.get('source')!r} is not a directory in this repository")
+    if len(names) > 1:
+        err(ROOT / ".claude-plugin/plugin.json", f"plugin name differs between manifests: {sorted(map(str, names))}")
 
 
 def check_skills():
     urls = {}
+    for required in sorted(STRICT):
+        if not (ROOT / "skills" / required / "SKILL.md").is_file():
+            err(ROOT / "skills", f"skill {required!r} is missing")
     for skill in sorted(ROOT.glob("skills/*/SKILL.md")):
         plugin = skill.parent.name
         text = skill.read_text()
         fm = frontmatter(text)
-        if fm is None:
-            err(skill, "no YAML frontmatter")
+        if not isinstance(fm, dict):
+            err(skill, fm or "no YAML frontmatter")
             continue
-        name = fm.get("name", "")
+        name = fm.get("name") or ""
         if not name and plugin not in STRICT:
             name = skill.parent.name  # copied skills may rely on the directory name
         if name != skill.parent.name:
             err(skill, f"name {name!r} does not match directory {skill.parent.name!r}")
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) or len(name) > 64:
             err(skill, f"name {name!r} must be lowercase letters, digits and hyphens, at most 64 characters")
-        raw = fm.get("description", "")
-        if ": " in raw and not raw.startswith(('"', "'", ">", "|")):
-            err(skill, "description contains ': ' without quotes, which is invalid YAML")
-        desc = raw.lstrip(">|-").strip()
-        if not desc:
-            err(skill, "missing description")
+        if not isinstance(name, str):
+            err(skill, "name must be a string")
+            continue
+        desc = fm.get("description")
+        if not isinstance(desc, str) or not desc.strip():
+            err(skill, "missing description, or it is not a string")
         elif len(desc) > MAX_DESCRIPTION:
             err(skill, f"description is {len(desc)} characters, limit {MAX_DESCRIPTION}")
         if plugin not in STRICT:
@@ -96,19 +152,26 @@ def check_skills():
             if md.name == "gotchas.md" and "No gotchas confirmed" not in body:
                 if "| Symptom or decision |" not in body or any(l.startswith("- ") for l in body.splitlines()):
                     err(md, "gotchas must be a table keyed by 'Symptom or decision', not a bullet list")
-            if "```" in body:
+            if re.search(r"^\s*(```|~~~)", body, re.M):
                 err(md, "fenced code block. Link to the docs page that holds the example")
             for target in re.findall(r"\]\(([^)\s]+)\)", body):
-                if target.startswith("http"):
-                    urls.setdefault(target.split("#")[0], md)
-                elif not (md.parent / target.split("#")[0]).exists():
+                link, _, fragment = target.partition("#")
+                if re.match(r"https?://", target):
+                    urls.setdefault(link, md)
+                    if link.startswith("https://docs.gcore.com/") and not link.endswith((".md", ".txt")):
+                        err(md, f"{link} is not the Markdown form of the page; add .md")
+                    continue
+                dest = (md.parent / link) if link else md
+                if not dest.exists():
                     err(md, f"broken local link {target}")
+                elif fragment and dest.is_file() and fragment not in anchors(dest):
+                    err(md, f"broken anchor {target}")
     return urls
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "skills-link-check"})
     try:
+        req = urllib.request.Request(url, headers={"User-Agent": "skills-link-check"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.status
     except Exception as e:  # noqa: BLE001 - report any failure as a broken link

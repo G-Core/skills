@@ -4,8 +4,8 @@ The [DNS API reference](https://docs.gcore.com/api-reference/dns.md) groups endp
 
 | Task | Documentation |
 | --- | --- |
-| Create a zone, enable or disable it, import or export the zone file | [Zones](https://docs.gcore.com/api-reference/dns/zones/list-of-zones.md) |
-| Add, change or remove records; read when failover switched an answer | [RRsets](https://docs.gcore.com/api-reference/dns/rrsets/list-of-rrset.md) |
+| Create a zone, enable or disable it, import or export the zone file | Zones: [create](https://docs.gcore.com/api-reference/dns/zones/create-zone.md), [list](https://docs.gcore.com/api-reference/dns/zones/list-of-zones.md) |
+| Add, change or remove records; read when failover switched an answer | RRsets: [create](https://docs.gcore.com/api-reference/dns/rrsets/create-rrset.md), [list](https://docs.gcore.com/api-reference/dns/rrsets/list-of-rrset.md) |
 | Turn on signing and read the DS record | [DNSSEC](https://docs.gcore.com/api-reference/dns/dnssec/get-dnssec-ds.md) |
 | Pull a zone from primary servers elsewhere | [Secondary zones](https://docs.gcore.com/api-reference/dns/secondaryzones/list-secondary-zones.md) |
 | Choose which answer a query gets | [Pickers](https://docs.gcore.com/api-reference/dns/pickers/list-of-picker.md) and [locations](https://docs.gcore.com/api-reference/dns/locations/all-locations.md) |

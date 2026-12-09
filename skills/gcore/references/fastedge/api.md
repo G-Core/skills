@@ -4,8 +4,8 @@ The [FastEdge API reference](https://docs.gcore.com/api-reference/fastedge.md) g
 
 | Task | Documentation |
 | --- | --- |
-| Deploy an app, set its environment, read its logs | [Apps](https://docs.gcore.com/api-reference/fastedge/apps/list-clients-apps.md) |
-| Upload the WebAssembly file | [Binaries](https://docs.gcore.com/api-reference/fastedge/binaries/list-binaries.md) |
+| Deploy an app, set its environment, read its logs | Apps: [add](https://docs.gcore.com/api-reference/fastedge/apps/add-a-new-app.md), [list](https://docs.gcore.com/api-reference/fastedge/apps/list-clients-apps.md) |
+| Upload the WebAssembly file | Binaries: [upload](https://docs.gcore.com/api-reference/fastedge/binaries/store-compiled-wasm-binary.md), [list](https://docs.gcore.com/api-reference/fastedge/binaries/list-binaries.md) |
 | Store a binary as a starting point for new apps | [Templates](https://docs.gcore.com/api-reference/fastedge/templates/list-app-templates.md) |
 | Store values the app reads without using the environment | [Secrets](https://docs.gcore.com/api-reference/fastedge/secrets/list-available-secrets.md) |
 | Keep key-value data replicated to the edge | [Edge Storage](https://docs.gcore.com/api-reference/fastedge/edge-storage/list-available-edge-stores.md) |
