@@ -137,12 +137,21 @@ def check_skills():
             err(skill, f"description is {len(desc)} characters, limit {MAX_DESCRIPTION}")
         if plugin not in STRICT:
             continue
+        # references/<product>/ holds the five files itself, or one folder per feature that does
         for product in sorted((skill.parent / "references").glob("*")):
             if not product.is_dir():
                 continue
-            missing = REFERENCE_FILES - {f.name for f in product.iterdir()}
-            if missing:
-                err(product, f"missing {', '.join(sorted(missing))}")
+            features = sorted(d for d in product.iterdir() if d.is_dir())
+            if features and any(f.is_file() for f in product.iterdir()):
+                err(product, "holds both files and feature folders; use one or the other")
+            for folder in features or [product]:
+                if not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", folder.name):
+                    err(folder, "folder name must be lowercase letters, digits and underscores, as the SDKs name the resource")
+                if any(d.is_dir() for d in folder.iterdir()):
+                    err(folder, "references nest two levels at most: <product>/<feature>")
+                missing = REFERENCE_FILES - {f.name for f in folder.iterdir()}
+                if missing:
+                    err(folder, f"missing {', '.join(sorted(missing))}")
         for md in sorted(skill.parent.rglob("*.md")):
             body = md.read_text()
             limit = MAX_GOTCHAS_BYTES if md.name == "gotchas.md" else MAX_REFERENCE_BYTES

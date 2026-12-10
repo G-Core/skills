@@ -1,6 +1,6 @@
 # CDN configuration
 
-Terraform provider v2 manages CDN ([guide](https://docs.gcore.com/cdn/terraform/manage-cdn-via-terraform-v2.md)). Create the origin group, the resource, then the rest.
+Terraform provider v2 manages CDN ([provider setup](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/index.md)). Create the origin group, the resource, then the rest.
 
 | Resource | Use |
 | --- | --- |

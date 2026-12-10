@@ -6,7 +6,7 @@ A skill here tells an agent **which page to read**, not what the page says. The 
 
 ## Product references
 
-Each product has a folder, `skills/gcore/references/<product>/`, with five files:
+References are grouped by product, then by feature: `skills/gcore/references/<product>/<feature>/`, such as `cloud/instances` or `cloud/baremetal`. A product with a single reference, such as `cdn` or `dns`, keeps its files in `references/<product>/`. Name each folder exactly as the SDKs name the resource (`cloud.instances`, `cloud.baremetal`, `cloud.k8s`, `cloud.load_balancers`, `security`), not as the docs title it. Where the SDKs have no such resource, use the API path or the API reference group (`caas`, `faas`, `gpu`, `images`, `logging`). Each reference folder has five files:
 
 | File | Holds |
 | --- | --- |
@@ -50,7 +50,7 @@ python3 scripts/validate.py --links
 
 ## Adding a product
 
-1. Create `skills/gcore/references/<product>/` with the five files, starting from an existing product.
+1. Create `skills/gcore/references/<product>/<feature>/` (or `references/<product>/` for a product with one reference) with the five files, starting from an existing one.
 2. Add rows to the need table in `skills/gcore/SKILL.md`: one per distinct task, phrased as what the user wants to do, each with the condition that decides for this product.
 3. Add yourself or your team for that folder in `CODEOWNERS`.
 

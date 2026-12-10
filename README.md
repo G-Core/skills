@@ -61,7 +61,8 @@ A skill worked if the agent says it loaded it and its answer cites pages the ski
 skills/
   gcore/
     SKILL.md                        need-to-product map and tool chooser
-    references/<product>/           README, api, configuration, patterns, gotchas
+    references/<product>/<feature>/ README, api, configuration, patterns, gotchas
+                                    (cloud/instances, cloud/baremetal, ...; cdn, dns, ...)
   gcore-cloud/ gcore-cdn/ gcore-dns/
 scripts/validate.py                 structure, size and link checks
 ```
