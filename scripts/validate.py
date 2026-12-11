@@ -6,16 +6,6 @@
 Size and code-block limits apply only to the skills listed in STRICT: the ones
 written as link tables. Copied skills are checked for structure only.
 
-lychee checks that links work; its options are in lychee.toml:
-
-    lychee --offline 'skills/gcore/**/*.md'    # local files and #anchors
-    lychee 'skills/gcore/**/*.md'              # also every external link
-
-Claude Code and Cursor manifests are checked by their own tools; see
-.github/workflows/validate.yml. This script checks the Codex manifests, which
-have no validator, and that every manifest uses the same plugin name.
-
-Needs PyYAML: pip install pyyaml
 """
 import json
 import re
