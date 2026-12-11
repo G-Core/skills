@@ -84,11 +84,26 @@ def check_manifests():
     skills = data.get("skills")  # Codex has no default skills directory
     if not isinstance(skills, str) or not list((ROOT / skills).glob("*/SKILL.md")):
         err(path, f"'skills' {skills!r} must be a directory that holds skills")
+    # The Codex manifest format requires author.name and an interface object
+    if not (isinstance(data.get("author"), dict) and str(data["author"].get("name") or "").strip()):
+        err(path, "missing 'author.name'")
+    interface = data.get("interface")
+    if not isinstance(interface, dict):
+        err(path, "missing 'interface'")
+    else:
+        need(path, interface, "displayName", "shortDescription", "longDescription", "developerName", "category")
+        if not isinstance(interface.get("capabilities"), list):
+            err(path, "'interface.capabilities' must be a list; use [] if there are none")
+    # A Codex local source is a "./" path string or an object with a "path"
     for rel, where in ((".claude-plugin/marketplace.json", lambda s: s),
                        (".cursor-plugin/marketplace.json", lambda s: s),
-                       (".agents/plugins/marketplace.json", lambda s: (s or {}).get("path"))):
+                       (".agents/plugins/marketplace.json", lambda s: s if isinstance(s, str) else (s or {}).get("path"))):
         path, data = load_json(rel)
         need(path, data, "name")
+        claude = rel.startswith(".claude-plugin/")
+        # Claude Code rejects a marketplace without owner.name
+        if claude and not (isinstance(data.get("owner"), dict) and str(data["owner"].get("name") or "").strip()):
+            err(path, "missing 'owner.name'")
         plugins = data.get("plugins")
         if not isinstance(plugins, list) or not plugins:
             err(path, "'plugins' must list at least one plugin")
@@ -99,12 +114,22 @@ def check_manifests():
                 continue
             need(path, plugin, "name")
             names.add(plugin.get("name"))
+            # Codex requires policy.installation, policy.authentication and category on each entry
+            if rel.startswith(".agents/"):
+                need(path, plugin, "category")
+                policy = plugin.get("policy") if isinstance(plugin.get("policy"), dict) else {}
+                for key in ("installation", "authentication"):
+                    if not str(policy.get(key) or "").strip():
+                        err(path, f"missing 'policy.{key}'")
             try:
                 source = where(plugin.get("source"))
             except AttributeError:
                 source = None
             if not isinstance(source, str) or not (ROOT / source).is_dir():
                 err(path, f"plugin source {plugin.get('source')!r} is not a directory in this repository")
+            # Claude Code and Codex resolve a relative source only when it starts with ./
+            elif source != "." and not source.startswith("./"):
+                err(path, f"plugin source {source!r} must start with './'")
     if len(names) > 1:
         err(ROOT / ".claude-plugin/plugin.json", f"plugin name differs between manifests: {sorted(map(str, names))}")
 
