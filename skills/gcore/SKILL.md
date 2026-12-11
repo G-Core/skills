@@ -18,14 +18,14 @@ Maps what the user needs to a Gcore product and its reference folder. It holds n
 
 ## What do you need to do?
 
-A solution can combine rows. "Choose it when" gives the deciding condition and the neighbour that fits better.
+A solution can combine rows. "Choose it when" gives the deciding condition and the neighbor that fits better.
 
 | Need | Product | Choose it when | Reference |
 | --- | --- | --- | --- |
 | Run a Linux or Windows server I can log in to | Virtual Machines | You need general-purpose compute; for a dedicated host use Bare Metal | [cloud/instances](references/cloud/instances/patterns.md) |
 | Configure a new server at first boot | Virtual Machines | Setup runs once through cloud-init user data; to reuse a finished setup, use Images | [cloud/instances](references/cloud/instances/patterns.md) |
 | Keep servers apart so one host failure spares others | Virtual Machines | You need anti-affinity placement; for low latency between VMs use affinity | [cloud/instances](references/cloud/instances/patterns.md) |
-| Get high network throughput from a server | Virtual Machines | A network optimised flavor is enough; for a dedicated host use Bare Metal | [cloud/instances](references/cloud/instances/patterns.md) |
+| Get high network throughput from a server | Virtual Machines | A Network optimised flavor is enough; for a dedicated host use Bare Metal | [cloud/instances](references/cloud/instances/patterns.md) |
 | Rent a whole physical server | Bare Metal | The workload needs a physical server with no other tenants; otherwise use Virtual Machines | [cloud/baremetal](references/cloud/baremetal/README.md) |
 | Put a physical server on a private network with VMs | Bare Metal | The physical server must reach VMs without public IPs; for VMs only see Networking | [cloud/baremetal](references/cloud/baremetal/patterns.md) |
 | Boot a server from my own operating system | Images | You supply the OS; for a stock OS pick a public image at creation | [cloud/images](references/cloud/images/patterns.md) |

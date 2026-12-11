@@ -5,7 +5,7 @@ Use volumes for block storage under a Virtual Machine: the boot disk, extra data
 ## Start here
 
 - [Volumes](https://docs.gcore.com/cloud/virtual-instances/volumes/about-volumes.md): boot versus regular volumes and the volume types.
-- [api.md](api.md): API groups and task behaviour.
+- [api.md](api.md): API groups and task behavior.
 - [configuration.md](configuration.md): Terraform resources, order, and choices to make first.
 - [patterns.md](patterns.md): common setups and the page for each.
 - [gotchas.md](gotchas.md): pitfalls stated in the docs.
