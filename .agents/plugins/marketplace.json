@@ -1,5 +1,5 @@
 {
-  "name": "gcore-skills",
+  "name": "gcore",
   "interface": { "displayName": "Gcore" },
   "plugins": [
     {

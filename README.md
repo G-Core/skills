@@ -9,14 +9,14 @@ Choose a product and find its guides, API reference and Terraform resources acro
 
 ```sh
 codex plugin marketplace add G-Core/skills
-codex plugin add gcore@gcore-skills
+codex plugin add gcore@gcore
 ```
 
 ### Claude Code
 
 ```text
 /plugin marketplace add G-Core/skills
-/plugin install gcore@gcore-skills
+/plugin install gcore@gcore
 ```
 
 ### VS Code / GitHub Copilot
