@@ -85,16 +85,6 @@ Find the row closest to the task. A product appears in several rows, and a solut
 | Create an API token for a script or CI | IAM | Every other Gcore API call needs a token | [iam](references/iam/patterns.md) |
 | Add or remove a teammate on the account | IAM | You manage account users and roles; for per-project roles use Projects | [iam](references/iam/patterns.md) |
 
-## Skills with ordered steps
-
-Load the skill when it is installed; it gives the order to create things in.
-
-| Area | Skill |
-| --- | --- |
-| Servers, networks, load balancers, Kubernetes | `gcore-cloud` |
-| CDN resources, origins, certificates, cache | `gcore-cdn` |
-| DNS zones, records, delegation, DNSSEC | `gcore-dns` |
-
 ## Choose the tool
 
 | The user wants | Use | Start at |

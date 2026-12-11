@@ -2,7 +2,7 @@
   "name": "gcore",
   "displayName": "Gcore",
   "version": "0.2.0",
-  "description": "Choose, build on and operate Gcore products: product map with Cloud, CDN and DNS skills",
+  "description": "Choose, build on and operate Gcore products with a map from need to product",
   "author": { "name": "Gcore" },
   "homepage": "https://docs.gcore.com",
   "license": "Apache-2.0",
