@@ -1,0 +1,10 @@
+{
+  "name": "gcore",
+  "displayName": "Gcore",
+  "version": "0.2.0",
+  "description": "Choose, build on and operate Gcore products: product map with Cloud, CDN and DNS skills",
+  "author": { "name": "Gcore" },
+  "homepage": "https://docs.gcore.com",
+  "license": "Apache-2.0",
+  "keywords": ["gcore", "cloud", "cdn", "dns", "fastedge", "terraform", "edge"]
+}

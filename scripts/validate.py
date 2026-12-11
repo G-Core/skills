@@ -77,7 +77,7 @@ def need(path, data, *keys):
 def check_manifests():
     """Fields each agent needs to discover the plugin and its skills."""
     names = set()
-    for rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+    for rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
         path, data = load_json(rel)
         need(path, data, "name", "version", "description")
         names.add(data.get("name"))
@@ -85,6 +85,7 @@ def check_manifests():
     if not isinstance(skills, str) or not list((ROOT / skills).glob("*/SKILL.md")):
         err(path, f"'skills' {skills!r} must be a directory that holds skills")
     for rel, where in ((".claude-plugin/marketplace.json", lambda s: s),
+                       (".cursor-plugin/marketplace.json", lambda s: s),
                        (".agents/plugins/marketplace.json", lambda s: (s or {}).get("path"))):
         path, data = load_json(rel)
         need(path, data, "name")

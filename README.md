@@ -25,7 +25,9 @@ Run **Chat: Install Plugin from Source** in the Command Palette and enter `https
 
 ### Cursor
 
-Open **Settings > Rules > Add Rule > Remote Rule (Github)** and enter `G-Core/skills`.
+Open **Customize**, import `https://github.com/G-Core/skills` with **From GitHub Repository**, then install the `gcore` plugin.
+
+Team admins can add the same URL as a team marketplace in **Dashboard > Plugins & MCPs**.
 
 ### npx skills
 

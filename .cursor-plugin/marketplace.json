@@ -1,0 +1,12 @@
+{
+  "name": "gcore",
+  "owner": { "name": "Gcore" },
+  "metadata": { "description": "Gcore agent skills" },
+  "plugins": [
+    {
+      "name": "gcore",
+      "source": "./",
+      "description": "Choose, build on and operate Gcore products: product map with Cloud, CDN and DNS skills"
+    }
+  ]
+}
