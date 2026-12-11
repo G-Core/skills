@@ -11,6 +11,10 @@ lychee checks that links work; its options are in lychee.toml:
     lychee --offline 'skills/gcore/**/*.md'    # local files and #anchors
     lychee 'skills/gcore/**/*.md'              # also every external link
 
+Claude Code and Cursor manifests are checked by their own tools; see
+.github/workflows/validate.yml. This script checks the Codex manifests, which
+have no validator, and that every manifest uses the same plugin name.
+
 Needs PyYAML: pip install pyyaml
 """
 import json
@@ -67,13 +71,22 @@ def need(path, data, *keys):
             err(path, f"missing {key!r}")
 
 
-def check_manifests():
-    """Fields each agent needs to discover the plugin and its skills."""
+def check_names():
+    """No agent's own validator compares names across the manifests of other agents."""
     names = set()
-    for rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
-        path, data = load_json(rel)
-        need(path, data, "name", "version", "description")
+    for rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json",
+                ".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+        _, data = load_json(rel)
         names.add(data.get("name"))
+        names.update(p.get("name") for p in data.get("plugins") or [] if isinstance(p, dict))
+    if len(names) > 1:
+        err(ROOT / ".claude-plugin/plugin.json", f"plugin name differs between manifests: {sorted(map(str, names))}")
+
+
+def check_codex():
+    """Codex has no validator; `claude plugin validate` and Cursor's schemas cover the other manifests."""
+    path, data = load_json(".codex-plugin/plugin.json")
+    need(path, data, "name", "version", "description")
     skills = data.get("skills")  # Codex has no default skills directory
     if not isinstance(skills, str) or not list((ROOT / skills).glob("*/SKILL.md")):
         err(path, f"'skills' {skills!r} must be a directory that holds skills")
@@ -87,44 +100,31 @@ def check_manifests():
         need(path, interface, "displayName", "shortDescription", "longDescription", "developerName", "category")
         if not isinstance(interface.get("capabilities"), list):
             err(path, "'interface.capabilities' must be a list; use [] if there are none")
-    # A Codex local source is a "./" path string or an object with a "path"
-    for rel, where in ((".claude-plugin/marketplace.json", lambda s: s),
-                       (".cursor-plugin/marketplace.json", lambda s: s),
-                       (".agents/plugins/marketplace.json", lambda s: s if isinstance(s, str) else (s or {}).get("path"))):
-        path, data = load_json(rel)
-        need(path, data, "name")
-        claude = rel.startswith(".claude-plugin/")
-        # Claude Code rejects a marketplace without owner.name
-        if claude and not (isinstance(data.get("owner"), dict) and str(data["owner"].get("name") or "").strip()):
-            err(path, "missing 'owner.name'")
-        plugins = data.get("plugins")
-        if not isinstance(plugins, list) or not plugins:
-            err(path, "'plugins' must list at least one plugin")
+    path, data = load_json(".agents/plugins/marketplace.json")
+    need(path, data, "name")
+    plugins = data.get("plugins")
+    if not isinstance(plugins, list) or not plugins:
+        err(path, "'plugins' must list at least one plugin")
+        return
+    for plugin in plugins:
+        if not isinstance(plugin, dict):
+            err(path, "each plugin must be an object")
             continue
-        for plugin in plugins:
-            if not isinstance(plugin, dict):
-                err(path, "each plugin must be an object")
-                continue
-            need(path, plugin, "name")
-            names.add(plugin.get("name"))
-            # Codex requires policy.installation, policy.authentication and category on each entry
-            if rel.startswith(".agents/"):
-                need(path, plugin, "category")
-                policy = plugin.get("policy") if isinstance(plugin.get("policy"), dict) else {}
-                for key in ("installation", "authentication"):
-                    if not str(policy.get(key) or "").strip():
-                        err(path, f"missing 'policy.{key}'")
-            try:
-                source = where(plugin.get("source"))
-            except AttributeError:
-                source = None
-            if not isinstance(source, str) or not (ROOT / source).is_dir():
-                err(path, f"plugin source {plugin.get('source')!r} is not a directory in this repository")
-            # Claude Code and Codex resolve a relative source only when it starts with ./
-            elif source != "." and not source.startswith("./"):
-                err(path, f"plugin source {source!r} must start with './'")
-    if len(names) > 1:
-        err(ROOT / ".claude-plugin/plugin.json", f"plugin name differs between manifests: {sorted(map(str, names))}")
+        need(path, plugin, "name", "category")
+        # Codex requires policy.installation and policy.authentication on each entry
+        policy = plugin.get("policy") if isinstance(plugin.get("policy"), dict) else {}
+        for key in ("installation", "authentication"):
+            if not str(policy.get(key) or "").strip():
+                err(path, f"missing 'policy.{key}'")
+        # A local source is a "./" path string or an object with a "path"
+        source = plugin.get("source")
+        if isinstance(source, dict):
+            source = source.get("path")
+        if not isinstance(source, str) or not (ROOT / source).is_dir():
+            err(path, f"plugin source {plugin.get('source')!r} is not a directory in this repository")
+        # Codex resolves a relative source only when it starts with ./
+        elif source != "." and not source.startswith("./"):
+            err(path, f"plugin source {source!r} must start with './'")
 
 
 def check_skills():
@@ -192,7 +192,8 @@ def check_skills():
 
 
 def main():
-    check_manifests()
+    check_names()
+    check_codex()
     check_skills()
     for e in errors:
         print(f"ERROR {e}")

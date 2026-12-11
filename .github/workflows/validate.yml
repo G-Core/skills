@@ -21,6 +21,24 @@ jobs:
       - run: pip install pyyaml
       - name: Structure and sizes
         run: python3 scripts/validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # --strict also fails on warnings, such as an unknown manifest key
+      # don't pin the version: the weekly run should catch rules that new Claude Code releases add
+      - name: Claude Code manifests
+        run: npx -y @anthropic-ai/claude-code@latest plugin validate . --strict
+      # Cursor has no CLI validator; its plugin repository checks manifests with these schemas
+      - name: Cursor manifests
+        env:
+          SCHEMAS: https://raw.githubusercontent.com/cursor/plugins/69cc6836c79e0fe9ec02748f638d76b2caf0f554/schemas
+        run: |
+          for f in plugin marketplace; do
+            curl -fsSL -o "$RUNNER_TEMP/$f.json" "$SCHEMAS/$f.schema.json"
+            npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft7 -c ajv-formats \
+              --all-errors --strict=false --errors=text \
+              -s "$RUNNER_TEMP/$f.json" -d ".cursor-plugin/$f.json"
+          done
       - name: Links
         uses: lycheeverse/lychee-action@v2
         with:
