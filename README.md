@@ -1,7 +1,6 @@
 # Gcore Skills
 
 [Agent Skills][agent-skills] for building on Gcore.
-Choose a product and find its guides, API reference and Terraform resources across Cloud, CDN, DNS, storage and security.
 
 ## Installing
 
@@ -68,6 +67,6 @@ Copy `skills/gcore/`, including `references/`, into your agent's skill directory
 
 | Skill | Useful for |
 | --- | --- |
-| [gcore](skills/gcore/SKILL.md) | Choosing a Gcore product and finding its guides, API reference and Terraform resources |
+| [gcore](skills/gcore/SKILL.md) | Choose a Gcore product and find its guides, API reference and Terraform resources |
 
 [agent-skills]: https://agentskills.io
