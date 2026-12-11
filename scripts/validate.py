@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Validate skills in this repository.
 
-    python3 scripts/validate.py            # structure, sizes, local links
-    python3 scripts/validate.py --links    # also fetch every external link
+    python3 scripts/validate.py    # structure, sizes, docs link form
 
 Size and code-block limits apply only to the skills listed in STRICT: the ones
 written as link tables. Copied skills are checked for structure only.
+
+lychee checks that links work; its options are in lychee.toml:
+
+    lychee --offline 'skills/gcore/**/*.md'    # local files and #anchors
+    lychee 'skills/gcore/**/*.md'              # also every external link
 
 Needs PyYAML: pip install pyyaml
 """
 import json
 import re
 import sys
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -44,15 +46,6 @@ def frontmatter(text):
     except yaml.YAMLError as e:
         return f"invalid YAML frontmatter: {' '.join(str(e).split())}"
     return fields if isinstance(fields, dict) else "frontmatter is not a mapping"
-
-
-def slug(heading):
-    """Anchor GitHub gives a heading."""
-    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
-
-
-def anchors(path):
-    return {slug(h) for h in re.findall(r"^#+\s+(.+?)\s*$", path.read_text(), re.M)}
 
 
 def load_json(rel):
@@ -135,7 +128,6 @@ def check_manifests():
 
 
 def check_skills():
-    urls = {}
     for required in sorted(STRICT):
         if not (ROOT / "skills" / required / "SKILL.md").is_file():
             err(ROOT / "skills", f"skill {required!r} is missing")
@@ -193,42 +185,18 @@ def check_skills():
                     err(md, "gotchas must be a table keyed by 'Symptom or decision', not a bullet list")
             if re.search(r"^\s*(```|~~~)", body, re.M):
                 err(md, "fenced code block. Link to the docs page that holds the example")
-            for target in re.findall(r"\]\(([^)\s]+)\)", body):
-                link, _, fragment = target.partition("#")
-                if re.match(r"https?://", target):
-                    urls.setdefault(link, md)
-                    if link.startswith("https://docs.gcore.com/") and not link.endswith((".md", ".txt")):
-                        err(md, f"{link} is not the Markdown form of the page; add .md")
-                    continue
-                dest = (md.parent / link) if link else md
-                if not dest.exists():
-                    err(md, f"broken local link {target}")
-                elif fragment and dest.is_file() and fragment not in anchors(dest):
-                    err(md, f"broken anchor {target}")
-    return urls
-
-
-def fetch(url):
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "skills-link-check"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.status
-    except Exception as e:  # noqa: BLE001 - report any failure as a broken link
-        return getattr(e, "code", None) or str(e)
+            # agents read the Markdown form of a docs page better than its HTML
+            for link in re.findall(r"\]\((https://docs\.gcore\.com/[^)\s#]+)", body):
+                if not link.endswith((".md", ".txt")):
+                    err(md, f"{link} is not the Markdown form of the page; add .md")
 
 
 def main():
     check_manifests()
-    urls = check_skills()
-    if "--links" in sys.argv:
-        with ThreadPoolExecutor(8) as pool:
-            for url, status in zip(urls, pool.map(fetch, urls)):
-                if status != 200:
-                    err(urls[url], f"{url} -> {status}")
+    check_skills()
     for e in errors:
         print(f"ERROR {e}")
-    checked = f", {len(urls)} external links" if "--links" in sys.argv else ""
-    print(f"{len(errors)} error(s){checked}")
+    print(f"{len(errors)} error(s)")
     return 1 if errors else 0
 
 

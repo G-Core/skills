@@ -19,5 +19,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - name: Structure, sizes and links
-        run: python3 scripts/validate.py --links
+      - name: Structure and sizes
+        run: python3 scripts/validate.py
+      - name: Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: "'skills/gcore/**/*.md'"
