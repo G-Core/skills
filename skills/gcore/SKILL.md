@@ -11,8 +11,7 @@ A map from what the user needs to the Gcore product that does it. It holds no pr
 
 1. Find the row closest to the user's task in the need table. If the user named no product, surface the ones that fit and say why.
 2. Open the product reference. Its `README.md` says when the product fits and where to start. Next to it: `api.md`, `configuration.md` (Terraform and decisions to make), `patterns.md` (common setups) and `gotchas.md`. Read `gotchas.md` before creating or changing anything. If the user only asked which product, guide or API page to use, answer from the row and the reference, and stop here.
-3. To deploy, migrate or remove something in an area a skill covers (see the list below the table), load that skill: it has the ordered steps.
-4. Read the linked guide, API reference or Terraform page, then implement. Gcore changes quickly, so do not rely on memory for parameters, limits or prices.
+3. Read the linked guide, API reference or Terraform page, then implement. Gcore changes quickly, so do not rely on memory for parameters, limits or prices.
 
 ## What do you need to do?
 
