@@ -1,6 +1,6 @@
 # IAM
 
-Account settings, users and roles, API tokens and billing. Choose it to issue the token that every other Gcore API call needs, or to manage who can use the account. Edge Cloud has its own role system per project; see [Projects](../cloud/projects/README.md).
+Account settings, users and roles, and API tokens. Choose it to issue the token that most Gcore API calls need, or to manage who can use the account. Edge Cloud has its own role system per project; see [Projects](../cloud/projects/README.md).
 
 ## Start here
 

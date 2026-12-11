@@ -102,7 +102,7 @@ If the user named no tool, follow the project: Terraform if it has `.tf` files, 
 
 ## Facts that apply everywhere
 
-- One API token works across products; a few do not accept token authorization, see [IAM gotchas](references/iam/gotchas.md). Tools read it from the `GCORE_API_KEY` environment variable.
+- One API token works across most products. The docs say a few do not accept it but do not list them, so check the product's API reference. Tools read the token from the `GCORE_API_KEY` environment variable.
 - Send it as `Authorization: APIKey <token>`. With `Bearer`, the API answers "Given token not valid for any token type". See [authentication](https://docs.gcore.com/developer-tools/rest-api/authentication.md).
 - Do not write a token into a file, because files end up in git and logs. Use the environment variable or a CI secret.
 - Cloud resources live in a project and a region; most Cloud calls need both IDs. Terraform and the SDKs read defaults from `GCORE_CLOUD_PROJECT_ID` and `GCORE_CLOUD_REGION_ID`. See [cloud/projects](references/cloud/projects/README.md).
