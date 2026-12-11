@@ -1,6 +1,6 @@
 # Everywhere Inference configuration
 
-Terraform provider v2 covers only the supporting objects. No resource exists for the deployment itself; create it through the [API](https://docs.gcore.com/api-reference/cloud/everywhere-inference/list-inference-deployments.md) or portal.
+Terraform provider v2 covers only the supporting objects. No resource exists for the deployment itself; create it through the [API](https://docs.gcore.com/api-reference/cloud/everywhere-inference/create-inference-deployment.md) or portal.
 
 | Resource | Use |
 | --- | --- |

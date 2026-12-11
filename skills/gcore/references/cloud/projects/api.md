@@ -4,7 +4,7 @@ The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.
 
 | Task | Page |
 | --- | --- |
-| Create, list, update, delete projects | Projects: [create](https://docs.gcore.com/api-reference/cloud/projects/create-project.md), [list](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md) |
+| Create, list, update, delete projects | Projects: [create](https://docs.gcore.com/api-reference/cloud/projects/create-project.md), [list](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md), [update](https://docs.gcore.com/api-reference/cloud/projects/update-project.md), [delete](https://docs.gcore.com/api-reference/cloud/projects/delete-project.md) |
 | Find region IDs | [Regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md) |
 | Read limits and requests to raise them | [Quotas](https://docs.gcore.com/api-reference/cloud/quotas/get-all-quotas.md) |
 | See who has which role | [User role assignments](https://docs.gcore.com/api-reference/cloud/user-role-assignments/list-role-assignments.md) |

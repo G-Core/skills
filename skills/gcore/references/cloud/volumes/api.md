@@ -1,11 +1,11 @@
 # Volumes API
 
-The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.gcore.com/api-reference/cloud.md). Calls need a project ID and a region ID: [cloud/projects](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md), [regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md).
+The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.gcore.com/api-reference/cloud.md). Calls need a project ID and a region ID: [projects](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md), [regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md).
 
 | Task | Page |
 | --- | --- |
-| Create, attach, resize, retype, detach, delete a volume | Volumes: [create](https://docs.gcore.com/api-reference/cloud/volumes/create-volume.md), [list](https://docs.gcore.com/api-reference/cloud/volumes/list-volumes.md) |
-| Copy a volume | [Snapshots](https://docs.gcore.com/api-reference/cloud/snapshots/list-snapshots.md) |
+| Create, attach, resize, retype, detach, delete a volume | Volumes: [create](https://docs.gcore.com/api-reference/cloud/volumes/create-volume.md), [list](https://docs.gcore.com/api-reference/cloud/volumes/list-volumes.md), [attach](https://docs.gcore.com/api-reference/cloud/volumes/attach-volume.md), [extend](https://docs.gcore.com/api-reference/cloud/volumes/extend-volume.md), [change type](https://docs.gcore.com/api-reference/cloud/volumes/change-volume-type.md), [detach](https://docs.gcore.com/api-reference/cloud/volumes/detach-volume.md), [delete](https://docs.gcore.com/api-reference/cloud/volumes/delete-volume.md) |
+| Copy a volume | [Create a snapshot](https://docs.gcore.com/api-reference/cloud/snapshots/create-snapshot.md), then [create a volume](https://docs.gcore.com/api-reference/cloud/volumes/create-volume.md) from it |
 | Take snapshots on a schedule | [Snapshot schedules](https://docs.gcore.com/api-reference/cloud/snapshot-schedules/list-snapshot-policies.md) |
 | Follow an operation | [Tasks](https://docs.gcore.com/api-reference/cloud/tasks/list-tasks.md) |
 

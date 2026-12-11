@@ -4,7 +4,7 @@ The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.
 
 | Task | Page |
 | --- | --- |
-| Create, resize, or change interfaces of an instance | Instances: [create](https://docs.gcore.com/api-reference/cloud/instances/create-instance.md), [list](https://docs.gcore.com/api-reference/cloud/instances/list-instances.md) |
+| Create, resize, or change interfaces of an instance | Instances: [create](https://docs.gcore.com/api-reference/cloud/instances/create-instance.md), [list](https://docs.gcore.com/api-reference/cloud/instances/list-instances.md), [resize](https://docs.gcore.com/api-reference/cloud/instances/resize-instance.md), [attach interface](https://docs.gcore.com/api-reference/cloud/instances/attach-interface.md) |
 | Pick the boot image | [Images](https://docs.gcore.com/api-reference/cloud/images/list-images.md) |
 | Store the login key | [SSH keys](https://docs.gcore.com/api-reference/cloud/ssh-keys/list-ssh-keys.md) |
 | Spread or co-locate VMs | [Placement groups](https://docs.gcore.com/api-reference/cloud/placement-groups/list-placement-groups.md) |
