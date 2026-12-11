@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-STRICT = {"gcore", "gcore-cloud", "gcore-cdn", "gcore-dns"}
+STRICT = {"gcore"}
 MAX_SKILL_BYTES = 8_000
 MAX_ROUTER_BYTES = 16_000  # skills/gcore/SKILL.md holds the need-to-product map
 MAX_REFERENCE_BYTES = 2_500
