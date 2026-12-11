@@ -1,0 +1,9 @@
+# Link check for the skills. Run from the repository root:
+#   lychee --offline 'skills/gcore/**/*.md'   # local files and #anchors only
+#   lychee 'skills/gcore/**/*.md'             # also fetch every external link
+
+include_fragments = "anchor-only"
+max_concurrency = 8
+timeout = 20
+user_agent = "skills-link-check"
+no_progress = true

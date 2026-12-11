@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Validate skills in this repository.
+
+    python3 scripts/validate.py    # structure, sizes, docs link form
+
+Size and code-block limits apply only to the skills listed in STRICT: the ones
+written as link tables. Copied skills are checked for structure only.
+
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+STRICT = {"gcore"}
+MAX_SKILL_BYTES = 20_000  # skills/gcore/SKILL.md holds the need-to-product map
+MAX_REFERENCE_BYTES = 2_500
+MAX_GOTCHAS_BYTES = 4_000  # one short row per real failure; the file users gain most from
+REFERENCE_FILES = {"README.md", "api.md", "configuration.md", "patterns.md", "gotchas.md"}
+MAX_DESCRIPTION = 1024
+
+errors = []
+
+
+def err(path, msg):
+    errors.append(f"{path.relative_to(ROOT)}: {msg}")
+
+
+def frontmatter(text):
+    """Return the frontmatter as a dict, None if absent, or an error string."""
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return None
+    try:
+        fields = yaml.safe_load(m.group(1))
+    except yaml.YAMLError as e:
+        return f"invalid YAML frontmatter: {' '.join(str(e).split())}"
+    return fields if isinstance(fields, dict) else "frontmatter is not a mapping"
+
+
+def load_json(rel):
+    path = ROOT / rel
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError) as e:
+        err(path, f"cannot read: {e}")
+        return path, {}
+    if not isinstance(data, dict):
+        err(path, "must be a JSON object")
+        return path, {}
+    return path, data
+
+
+def need(path, data, *keys):
+    for key in keys:
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            err(path, f"missing {key!r}")
+
+
+def check_names():
+    """No agent's own validator compares names across the manifests of other agents."""
+    names = set()
+    for rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json",
+                ".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+        _, data = load_json(rel)
+        names.add(data.get("name"))
+        names.update(p.get("name") for p in data.get("plugins") or [] if isinstance(p, dict))
+    if len(names) > 1:
+        err(ROOT / ".claude-plugin/plugin.json", f"plugin name differs between manifests: {sorted(map(str, names))}")
+
+
+def check_codex():
+    """Codex has no validator; `claude plugin validate` and Cursor's schemas cover the other manifests."""
+    path, data = load_json(".codex-plugin/plugin.json")
+    need(path, data, "name", "version", "description")
+    skills = data.get("skills")  # Codex has no default skills directory
+    if not isinstance(skills, str) or not list((ROOT / skills).glob("*/SKILL.md")):
+        err(path, f"'skills' {skills!r} must be a directory that holds skills")
+    # The Codex manifest format requires author.name and an interface object
+    if not (isinstance(data.get("author"), dict) and str(data["author"].get("name") or "").strip()):
+        err(path, "missing 'author.name'")
+    interface = data.get("interface")
+    if not isinstance(interface, dict):
+        err(path, "missing 'interface'")
+    else:
+        need(path, interface, "displayName", "shortDescription", "longDescription", "developerName", "category")
+        if not isinstance(interface.get("capabilities"), list):
+            err(path, "'interface.capabilities' must be a list; use [] if there are none")
+    path, data = load_json(".agents/plugins/marketplace.json")
+    need(path, data, "name")
+    plugins = data.get("plugins")
+    if not isinstance(plugins, list) or not plugins:
+        err(path, "'plugins' must list at least one plugin")
+        return
+    for plugin in plugins:
+        if not isinstance(plugin, dict):
+            err(path, "each plugin must be an object")
+            continue
+        need(path, plugin, "name", "category")
+        # Codex requires policy.installation and policy.authentication on each entry
+        policy = plugin.get("policy") if isinstance(plugin.get("policy"), dict) else {}
+        for key in ("installation", "authentication"):
+            if not str(policy.get(key) or "").strip():
+                err(path, f"missing 'policy.{key}'")
+        # A local source is a "./" path string or an object with a "path"
+        source = plugin.get("source")
+        if isinstance(source, dict):
+            source = source.get("path")
+        if not isinstance(source, str) or not (ROOT / source).is_dir():
+            err(path, f"plugin source {plugin.get('source')!r} is not a directory in this repository")
+        # Codex resolves a relative source only when it starts with ./
+        elif source != "." and not source.startswith("./"):
+            err(path, f"plugin source {source!r} must start with './'")
+
+
+def check_skills():
+    for required in sorted(STRICT):
+        if not (ROOT / "skills" / required / "SKILL.md").is_file():
+            err(ROOT / "skills", f"skill {required!r} is missing")
+    for skill in sorted(ROOT.glob("skills/*/SKILL.md")):
+        plugin = skill.parent.name
+        text = skill.read_text()
+        fm = frontmatter(text)
+        if not isinstance(fm, dict):
+            err(skill, fm or "no YAML frontmatter")
+            continue
+        name = fm.get("name") or ""
+        if not name and plugin not in STRICT:
+            name = skill.parent.name  # copied skills may rely on the directory name
+        if not isinstance(name, str):
+            err(skill, "name must be a string")
+            continue
+        if name != skill.parent.name:
+            err(skill, f"name {name!r} does not match directory {skill.parent.name!r}")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) or len(name) > 64:
+            err(skill, f"name {name!r} must be lowercase letters, digits and hyphens, at most 64 characters")
+        desc = fm.get("description")
+        if not isinstance(desc, str) or not desc.strip():
+            err(skill, "missing description, or it is not a string")
+        elif len(desc) > MAX_DESCRIPTION:
+            err(skill, f"description is {len(desc)} characters, limit {MAX_DESCRIPTION}")
+        if plugin not in STRICT:
+            continue
+        # references/<product>/ holds the five files itself, or one folder per feature that does
+        for product in sorted((skill.parent / "references").glob("*")):
+            if not product.is_dir():
+                continue
+            features = sorted(d for d in product.iterdir() if d.is_dir())
+            if features and any(f.is_file() for f in product.iterdir()):
+                err(product, "holds both files and feature folders; use one or the other")
+            # name folders after the Stainless resource keys in stlc-config, in kebab-case
+            # (cloud.load_balancers -> cloud/load-balancers); a product that spans several
+            # resources keeps one folder named after its main resource (cloud/networks)
+            for folder in features or [product]:
+                if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name):
+                    err(folder, "folder name must be the Stainless resource key in kebab-case: lowercase letters, digits and hyphens")
+                if any(d.is_dir() for d in folder.iterdir()):
+                    err(folder, "references nest two levels at most: <product>/<feature>")
+                missing = REFERENCE_FILES - {f.name for f in folder.iterdir()}
+                if missing:
+                    err(folder, f"missing {', '.join(sorted(missing))}")
+        for md in sorted(skill.parent.rglob("*.md")):
+            body = md.read_text()
+            limit = MAX_GOTCHAS_BYTES if md.name == "gotchas.md" else MAX_REFERENCE_BYTES
+            if md == skill:
+                limit = MAX_SKILL_BYTES
+            if len(body.encode()) > limit:
+                err(md, f"{len(body.encode())} bytes, limit {limit}. Link to the docs instead of copying them")
+            if md.name == "gotchas.md" and "No gotchas confirmed" not in body:
+                if "| Symptom or decision |" not in body or any(l.startswith("- ") for l in body.splitlines()):
+                    err(md, "gotchas must be a table keyed by 'Symptom or decision', not a bullet list")
+            if re.search(r"^\s*(```|~~~)", body, re.M):
+                err(md, "fenced code block. Link to the docs page that holds the example")
+            # agents read the Markdown form of a docs page better than its HTML
+            for link in re.findall(r"\]\((https://docs\.gcore\.com/[^)\s#]+)", body):
+                if not link.endswith((".md", ".txt")):
+                    err(md, f"{link} is not the Markdown form of the page; add .md")
+
+
+def main():
+    check_names()
+    check_codex()
+    check_skills()
+    for e in errors:
+        print(f"ERROR {e}")
+    print(f"{len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

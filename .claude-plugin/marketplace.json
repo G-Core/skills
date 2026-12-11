@@ -1,0 +1,12 @@
+{
+  "name": "gcore",
+  "description": "Gcore agent skills",
+  "owner": { "name": "Gcore" },
+  "plugins": [
+    {
+      "name": "gcore",
+      "source": "./",
+      "description": "Choose, build on and operate Gcore products with a map from need to product"
+    }
+  ]
+}

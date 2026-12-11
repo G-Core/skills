@@ -1,0 +1,12 @@
+{
+  "name": "gcore",
+  "interface": { "displayName": "Gcore" },
+  "plugins": [
+    {
+      "name": "gcore",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Structure and sizes
+        run: python3 scripts/validate.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # --strict also fails on warnings, such as an unknown manifest key
+      # don't pin the version: the weekly run should catch rules that new Claude Code releases add
+      - name: Claude Code manifests
+        run: npx -y @anthropic-ai/claude-code@latest plugin validate . --strict
+      # Cursor has no CLI validator; its plugin repository checks manifests with these schemas
+      - name: Cursor manifests
+        env:
+          SCHEMAS: https://raw.githubusercontent.com/cursor/plugins/69cc6836c79e0fe9ec02748f638d76b2caf0f554/schemas
+        run: |
+          for f in plugin marketplace; do
+            curl -fsSL -o "$RUNNER_TEMP/$f.json" "$SCHEMAS/$f.schema.json"
+            npx -y -p ajv-cli@5 -p ajv-formats@3 ajv validate --spec=draft7 -c ajv-formats \
+              --all-errors --strict=false --errors=text \
+              -s "$RUNNER_TEMP/$f.json" -d ".cursor-plugin/$f.json"
+          done
+      # the organization does not allow lycheeverse/lychee-action, so download the release binary
+      - name: Links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LYCHEE: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+          LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/lychee.tar.gz" "$LYCHEE"
+          echo "$LYCHEE_SHA256  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP" --strip-components=1
+          "$RUNNER_TEMP/lychee" 'skills/gcore/**/*.md'
