@@ -23,6 +23,13 @@ codex plugin add gcore@gcore
 
 Run **Chat: Install Plugin from Source** in the Command Palette and enter `https://github.com/G-Core/skills`.
 
+### GitHub Copilot CLI
+
+```sh
+copilot plugin marketplace add G-Core/skills
+copilot plugin install gcore@gcore
+```
+
 ### Cursor
 
 Open **Customize**, import `https://github.com/G-Core/skills` with **From GitHub Repository**, then install the `gcore` plugin.
@@ -55,6 +62,7 @@ Copy `skills/gcore/`, including `references/`, into your agent's skill directory
 | Cursor | `~/.cursor/skills/` | [docs](https://cursor.com/docs/context/skills) |
 | OpenCode | `~/.config/opencode/skills/` | [docs](https://opencode.ai/docs/skills/) |
 | OpenAI Codex | `~/.agents/skills/` | [docs](https://developers.openai.com/codex/skills/) |
+| GitHub Copilot | `~/.copilot/skills/` | [docs](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 
 ## Skills
 
@@ -62,4 +70,4 @@ Copy `skills/gcore/`, including `references/`, into your agent's skill directory
 | --- | --- |
 | [gcore](skills/gcore/SKILL.md) | Choosing a Gcore product and finding its guides, API reference and Terraform resources |
 
-[agent-skills]: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+[agent-skills]: https://agentskills.io
