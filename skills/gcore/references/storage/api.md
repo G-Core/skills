@@ -5,7 +5,7 @@ The [Storage API reference](https://docs.gcore.com/api-reference/storage.md) gro
 | Task | Documentation |
 | --- | --- |
 | Create S3 storage, make a bucket, issue an access key | S3-compatible storage: [create](https://docs.gcore.com/api-reference/storage/s3-compatible-storage/create-s3-compatible-storage.md), [list](https://docs.gcore.com/api-reference/storage/s3-compatible-storage/list-s3-compatible-storages.md) |
-| Set CORS, a lifecycle rule, public access on a bucket | [Storage](https://docs.gcore.com/api-reference/storage/storage/list-storages.md) |
+| Set CORS, a lifecycle rule, public access on a bucket | [Update a bucket](https://docs.gcore.com/api-reference/storage/s3-compatible-storage/update-bucket.md) |
 | Create SFTP storage | SFTP storage: [create](https://docs.gcore.com/api-reference/storage/sftp-storage/create-sftp-storage.md), [list](https://docs.gcore.com/api-reference/storage/sftp-storage/list-sftp-storages.md) |
 | Add an SSH key for SFTP sign-in | SSH keys: [add](https://docs.gcore.com/api-reference/storage/sshkeys/create-ssh-key.md), [list](https://docs.gcore.com/api-reference/storage/sshkeys/list-ssh-keys.md) |
 | See where a storage can be placed | [Locations](https://docs.gcore.com/api-reference/storage/storage-locations/list-locations.md) |

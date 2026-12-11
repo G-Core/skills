@@ -36,7 +36,7 @@ A solution can combine rows. "Choose it when" gives the deciding condition and t
 | Give Kubernetes pods shared ReadWriteMany storage | File shares | Pods need NFS-backed shared volumes; see Kubernetes for the cluster side | [cloud/file-shares](references/cloud/file-shares/patterns.md) |
 | Store files in an S3-compatible bucket | Object Storage | An app needs buckets read with S3 tools | [storage](references/storage/patterns.md) |
 | Let a partner upload files over SFTP | Object Storage | You need SFTP storage with an SSH key rather than S3 | [storage](references/storage/patterns.md) |
-| Make stored objects undeletable for a period | Object Storage | Object Lock is set only when the bucket is created; for disk backups use volume snapshots | [storage](references/storage/patterns.md) |
+| Make stored objects undeletable for a period | Object Storage | Object Lock is set only when an S3 client creates the bucket, not Terraform; for disk backups use volume snapshots | [storage](references/storage/patterns.md) |
 | Delete old objects or share a private file briefly | Object Storage | You want lifecycle rules or temporary links on a bucket | [storage](references/storage/patterns.md) |
 | Give private servers internet access | Networking | VMs on a private subnet need a router with an external gateway | [cloud/networks](references/cloud/networks/patterns.md) |
 | Give a private server a public address | Networking | You need a floating IP; to keep it after the VM is replaced use a reserved IP | [cloud/networks](references/cloud/networks/patterns.md) |
