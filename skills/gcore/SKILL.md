@@ -66,14 +66,14 @@ A solution can combine rows. "Choose it when" gives the deciding condition and t
 | Broadcast live video | Video Streaming | You need ingest, transcoding and playback links from an encoder or browser | [streaming](references/streaming/patterns.md) |
 | Host and embed a video library | Video Streaming | You upload video and want a built-in player; for already-transcoded video use CDN | [streaming](references/streaming/patterns.md) |
 | Limit video playback to signed links | Video Streaming | Playback should need a video secure token | [streaming](references/streaming/patterns.md) |
-| Get notified when a stream or video changes state | Video Streaming | You want webhooks for state changes | [streaming](references/streaming/patterns.md) |
+| Get notified when a stream or video changes state | Video Streaming | You want webhooks for state changes; support sets them up | [streaming](references/streaming/patterns.md) |
 | Run an API or redirect at the edge | FastEdge | You want an HTTP application as WebAssembly code; for plain delivery use CDN | [fastedge](references/fastedge/patterns.md) |
 | Change CDN requests or responses with code | FastEdge | You need a CDN application inside a CDN resource | [fastedge](references/fastedge/patterns.md) |
 | Keep API keys out of edge code | FastEdge | The app needs a secret, optionally with slots for rotation | [fastedge](references/fastedge/patterns.md) |
 | Use feature flags or lookup data at the edge | FastEdge | An Edge Storage store linked to the app can hold the data | [fastedge](references/fastedge/patterns.md) |
 | Host DNS for a domain | Managed DNS | The registrar will delegate the domain's nameservers to Gcore | [dns](references/dns/patterns.md) |
 | Move a domain's DNS from Cloudflare | Managed DNS | You can export the zone file, remove the DS record and switch nameservers | [dns](references/dns/patterns.md) |
-| Alias the zone apex to another name | Managed DNS | The apex needs a CNAME; use CNAME flattening | [dns](references/dns/patterns.md) |
+| Alias the zone apex to another name | Managed DNS | The apex needs a CNAME and no MX or TXT records; use CNAME flattening | [dns](references/dns/patterns.md) |
 | Send users to the nearest or weighted server | Managed DNS | The record set should use pickers for dynamic answers | [dns](references/dns/patterns.md) |
 | Drop dead servers from DNS answers | Managed DNS | You want DNS failover; for health checks behind one address use Load Balancers | [dns](references/dns/patterns.md) |
 | Protect a website or API from attacks | WAAP | The threat is layer 7 traffic; for network-level attacks use DDoS Protection | [waap](references/waap/README.md) |

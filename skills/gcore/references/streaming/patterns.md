@@ -9,4 +9,4 @@
 | Host and embed a video library | Upload, player embed, directories | [Upload and embed](https://docs.gcore.com/streaming/video-hosting/upload-a-video-and-embed-it-to-your-app.md) |
 | Migrate many videos | API upload from URLs, or resumable upload | [Upload via API](https://docs.gcore.com/streaming/video-hosting/upload-video-via-api.md) |
 | Restrict playback to signed links | Video secure token with auto-refresh | [Video secure tokens](https://docs.gcore.com/streaming/interaction-with-cdn/video-secure-token.md) |
-| Get state-change events | Webhooks | [Webhooks](https://docs.gcore.com/streaming/extra-features/get-webhooks-from-the-streaming-platform.md) |
+| Get state-change events | Webhooks, set up by support | [Webhooks](https://docs.gcore.com/streaming/extra-features/get-webhooks-from-the-streaming-platform.md) |

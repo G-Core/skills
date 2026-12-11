@@ -1,6 +1,6 @@
 # Images
 
-Use images to boot instances and Bare Metal servers from an OS you supply. For a stock OS, pick a public image when you [create the instance](../instances/README.md); to boot from a copy of an existing disk, see [Volumes](../volumes/README.md).
+Use images to boot instances and Bare Metal servers from an OS you supply. For a stock OS, pick a public image when you [create the instance](../instances/README.md); to make an image from a configured VM, see [patterns.md](patterns.md). For disks and snapshots, see [Volumes](../volumes/README.md).
 
 ## Start here
 

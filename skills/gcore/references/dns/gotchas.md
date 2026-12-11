@@ -4,7 +4,7 @@ Read the linked page before applying a fix.
 
 | Symptom or decision | What to do, and where it is documented |
 | --- | --- |
-| Adding a CNAME at the zone apex alongside other records | An apex CNAME cannot coexist with other record types except NS and SOA; creating it returns HTTP 409. [CNAME flattening](https://docs.gcore.com/dns/dns-records/specify-cname-at-root.md) |
+| Adding a CNAME at the zone apex alongside other records | An apex CNAME cannot coexist with other record types except NS and SOA; creating it returns HTTP 409. Removing apex MX or TXT records breaks email and domain checks, so confirm with the user first. [CNAME flattening](https://docs.gcore.com/dns/dns-records/specify-cname-at-root.md) |
 | Adding a PTR record | PTR goes only in a reverse zone, and the IP address provider must delegate that zone to Gcore. [PTR record and reverse zone](https://docs.gcore.com/dns/dns-records/set-up-a-ptr-record-and-reverse-dns-zone.md) |
 | Disabling DNSSEC in Gcore or with `dnssec_enabled = false`, or it returns `409 Conflict` | Remove the DS record at the registrar and wait for its TTL to expire first; otherwise the API refuses, or resolvers fail validation. [DNSSEC](https://docs.gcore.com/dns/getting-started-with-dnssec.md) |
 | Deleting a zone, or removing `gcore_dns_zone` from Terraform | It deletes every record. While the registrar delegates to Gcore, the domain stops resolving. Confirm with the user first. [Manage a zone](https://docs.gcore.com/dns/manage-a-dns-zone.md#delete-a-dns-zone) |

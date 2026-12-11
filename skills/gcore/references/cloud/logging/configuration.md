@@ -1,6 +1,6 @@
 # Managed Logging configuration
 
-No Terraform resource in provider v2. Use the [API](api.md) or the portal.
+No standalone Terraform resource in provider v2. Create the namespace and credentials in the portal; topics also through the [API](api.md). [`gcore_cloud_load_balancer`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_load_balancer.md) and [`gcore_cloud_k8s_cluster`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_k8s_cluster.md) have a `logging` block that sends their logs to a topic.
 
 Order: region, namespace, topic, credentials, shipper, then OpenSearch Dashboards ([Configure logging and view logs](https://docs.gcore.com/cloud/logging-as-a-service/configure-logging-and-view-your-logs.md)).
 

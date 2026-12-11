@@ -10,7 +10,7 @@ Read the linked page before applying a fix.
 | Hitting or counting the live-stream limit | It counts streams receiving video, not created ones. [Create a live stream](https://docs.gcore.com/streaming/live-streaming/create-a-live-stream.md) |
 | Deciding when a video can be played | Playback starts at status viewable; ready means all renditions exist. [Video lifecycle and statuses](https://docs.gcore.com/streaming/video-hosting/vod-status.md) |
 | Video ends in an error status and reprocessing fails again | A source file whose parameters change mid-file causes this. [VOD issues](https://docs.gcore.com/streaming/faq/vod-issues.md) |
-| Setting up webhooks | Need setup by support; each event is sent once without retry. [Webhooks](https://docs.gcore.com/streaming/extra-features/get-webhooks-from-the-streaming-platform.md) |
+| Setting up webhooks | Ask support to set them up; each event is sent once without retry. [Webhooks](https://docs.gcore.com/streaming/extra-features/get-webhooks-from-the-streaming-platform.md) |
 | Linking a custom CDN resource to Streaming | Cannot be undone. [Custom CDN resources](https://docs.gcore.com/streaming/interaction-with-cdn/custom-cdn-resource.md) |
 | Trying the trial again | Usable once per account; cannot be restarted. [Tariffs](https://docs.gcore.com/streaming/billing/overview-of-tariffs.md) |
 | Separating dev and prod environments | One account is one shared workspace; use separate accounts or client_user_id labels. [Account planning](https://docs.gcore.com/streaming/getting-started/dev_environment.md) |
