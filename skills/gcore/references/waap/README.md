@@ -9,4 +9,4 @@ Web application and API protection for a domain: policies, custom and advanced r
 - [configuration.md](configuration.md): Terraform resources and what to decide first.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): modes, deletion, billing and Terraform ordering.
-- [WAAP docs index](https://docs.gcore.com/waap/llms.txt)
+- [WAAP docs index](https://docs.gcore.com/waap/llms.txt): every guide.

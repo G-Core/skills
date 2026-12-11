@@ -1,6 +1,6 @@
 # Virtual Machines patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | A Linux VM reachable over SSH | SSH key, public interface, default security group, instance | [Create a virtual instance](https://docs.gcore.com/cloud/virtual-instances/create-an-instance.md), [Establish SSH connection](https://docs.gcore.com/cloud/virtual-instances/connect/establish-ssh-connection-to-an-instance.md) |
 | Configure packages, users or network at first boot | Instance with `user_data` (cloud-init) | [Customize the initial setup](https://docs.gcore.com/cloud/virtual-instances/customize-initial-setup-for-your-instance.md) |

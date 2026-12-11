@@ -1,6 +1,6 @@
 # Managed PostgreSQL patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | A development database reachable from one machine | Single node, public network, access list limited to your IP | [Manage a PostgreSQL server](https://docs.gcore.com/cloud/managed-database-postgresql/manage-postgresql-servers.md) |
 | Failover if the primary is lost | High availability with replicas; pick the replication mode | [Configure the server](https://docs.gcore.com/cloud/managed-database-postgresql/manage-postgresql-servers.md#configure-the-server) |

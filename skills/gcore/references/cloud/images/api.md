@@ -2,7 +2,7 @@
 
 The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.gcore.com/api-reference/cloud.md). Calls need a project ID and a region ID: [cloud/projects](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md), [regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md).
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | List, upload from a URL, rename, tag, delete | [Images](https://docs.gcore.com/api-reference/cloud/images/list-images.md) |
 | Follow the upload | [Tasks](https://docs.gcore.com/api-reference/cloud/tasks/list-tasks.md) |

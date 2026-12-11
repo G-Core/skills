@@ -5,8 +5,8 @@ A private registry for Docker images and OCI artifacts used by Gcore products. U
 ## Start here
 
 - [Create a Container Registry](https://docs.gcore.com/cloud/container-registry/create-container-registry.md): registry, user, push and pull.
-- [configuration.md](configuration.md): decisions before creating a registry.
 - [api.md](api.md): endpoints.
+- [configuration.md](configuration.md): decisions before creating a registry.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): pitfalls.
-- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt)
+- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt): every guide.

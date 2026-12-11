@@ -5,8 +5,8 @@ Run code on demand in a cloud region without managing servers. Cloud Functions i
 ## Start here
 
 - [About Function as a Service](https://docs.gcore.com/cloud/faas/about-function-as-a-service.md): access status, scaling, runtimes.
-- [configuration.md](configuration.md): decisions before creating a function.
 - [api.md](api.md): endpoints.
+- [configuration.md](configuration.md): decisions before creating a function.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): pitfalls.
-- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt)
+- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt): every guide.

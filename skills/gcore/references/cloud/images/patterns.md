@@ -1,6 +1,6 @@
 # Images patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | Boot a VM from your own OS | Upload image, then create the instance from it | [Upload a custom image](https://docs.gcore.com/cloud/images/upload-an-image-to-the-storage.md), [Create a virtual instance](https://docs.gcore.com/cloud/virtual-instances/create-an-instance.md) |
 | Boot a Bare Metal server from your own OS | Upload with UEFI firmware, then create the server | [Upload a custom image](https://docs.gcore.com/cloud/images/upload-an-image-to-the-storage.md), [Create a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/create-a-bare-metal-server.md) |

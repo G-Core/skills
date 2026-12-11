@@ -1,6 +1,6 @@
 # Projects patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | Separate environments or teams | One project each, resources created inside | [Create and manage projects](https://docs.gcore.com/cloud/getting-started/projects/create-a-project.md) |
 | Give a colleague limited access | Invite to one project with a project role | [User roles and rights](https://docs.gcore.com/cloud/getting-started/projects/users/user-roles-and-rights.md), [Add users to a project](https://docs.gcore.com/cloud/getting-started/projects/users/add-a-new-user-to-your-project.md) |

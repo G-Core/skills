@@ -2,7 +2,7 @@
 
 The [DDoS Protection API reference](https://docs.gcore.com/api-reference/ddos-protection.md) covers protected networks, protection profiles, protection templates, BGP announcements and event logs. Its overview describes the quick-start order: find a template, create a profile from it, then submit the network.
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Submit a network and follow its status | [Network submission](https://docs.gcore.com/ddos-protection/onboarding-service/network-submission.md) |
 | Set GRE endpoint and profile | [Network configuration](https://docs.gcore.com/ddos-protection/onboarding-service/network-configuration.md) |

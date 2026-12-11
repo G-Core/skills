@@ -2,7 +2,7 @@
 
 The [WAAP API reference](https://docs.gcore.com/api-reference/waap.md) lists every endpoint group. All calls take a WAAP domain ID, which the [API discovery guide](https://docs.gcore.com/waap/api-discovery-and-protection/api-discovery.md) says is visible in the Customer Portal URL for the domain.
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | List domains, read status, switch mode | [Domains](https://docs.gcore.com/api-reference/waap/domains/list-domains.md) and [domain management guide](https://docs.gcore.com/waap/getting-started/manage-domains.md) |
 | Check whether WAAP is active on the account, read usage | [WAAP service](https://docs.gcore.com/api-reference/waap/waap-service/get-waap-service-details.md) |

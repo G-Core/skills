@@ -2,7 +2,7 @@
 
 The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.gcore.com/api-reference/cloud.md). Most Cloud calls need a project and a region.
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Create, list, update, delete projects | Projects: [create](https://docs.gcore.com/api-reference/cloud/projects/create-project.md), [list](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md), [update](https://docs.gcore.com/api-reference/cloud/projects/update-project.md), [delete](https://docs.gcore.com/api-reference/cloud/projects/delete-project.md) |
 | Find region IDs | [Regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md) |

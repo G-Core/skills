@@ -2,7 +2,7 @@
 
 GPU clusters are in the [Edge Cloud API reference](https://docs.gcore.com/api-reference/cloud.md). Calls need a project and a region, plus an [API token](https://docs.gcore.com/account-settings/api-tokens.md).
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Virtual GPU clusters, disks and images | [GPU Virtual](https://docs.gcore.com/api-reference/cloud/gpu-virtual/list-virtual-gpu-clusters.md) |
 | Bare metal GPU clusters | [GPU Bare Metal](https://docs.gcore.com/api-reference/cloud/gpu-bare-metal/list-bare-metal-gpu-clusters.md) |

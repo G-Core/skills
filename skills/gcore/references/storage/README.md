@@ -7,8 +7,8 @@ To serve the files to visitors use [CDN](../cdn/README.md) with the storage as o
 ## Start here
 
 - [Create and manage a storage](https://docs.gcore.com/storage/create-an-s3-or-sftp-storage.md): types, locations, keys.
-- [configuration.md](configuration.md): Terraform resources, order, decisions.
 - [api.md](api.md): API groups by task.
+- [configuration.md](configuration.md): Terraform resources, order, decisions.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): keys, Object Lock, 403 and SFTP pitfalls.
-- [Docs index](https://docs.gcore.com/storage/llms.txt): every guide.
+- [Object Storage docs index](https://docs.gcore.com/storage/llms.txt): every guide.

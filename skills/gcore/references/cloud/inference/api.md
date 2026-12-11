@@ -2,7 +2,7 @@
 
 Inference sits in the [Edge Cloud API reference](https://docs.gcore.com/api-reference/cloud.md). Most calls need a project; the guides state that an [API token](https://docs.gcore.com/account-settings/api-tokens.md) and a [project ID](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md) are required.
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Deploy, list and change a model deployment | Everywhere Inference: [create](https://docs.gcore.com/api-reference/cloud/everywhere-inference/create-inference-deployment.md), [list](https://docs.gcore.com/api-reference/cloud/everywhere-inference/list-inference-deployments.md), [update](https://docs.gcore.com/api-reference/cloud/everywhere-inference/update-inference-deployment.md) |
 | Deploy a catalog application | Everywhere Inference Apps: [create](https://docs.gcore.com/api-reference/cloud/everywhere-inference-apps/create-inference-application-deployment.md), [list](https://docs.gcore.com/api-reference/cloud/everywhere-inference-apps/list-inference-application-deployments.md) |

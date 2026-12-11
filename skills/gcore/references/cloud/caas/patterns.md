@@ -1,6 +1,6 @@
 # Container as a Service patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | Run a public image behind an HTTPS endpoint | Flavor, create, poll task, get container | [Create a container](https://docs.gcore.com/cloud/caas/create-a-container.md#rest-api) |
 | Run a private image | Registry, registry user, push, pull secret, container | [Use a private registry](https://docs.gcore.com/cloud/caas/use-a-private-registry.md) |

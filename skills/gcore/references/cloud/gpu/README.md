@@ -9,4 +9,4 @@ Dedicated GPU clusters, virtual or bare metal, for training, fine-tuning and HPC
 - [configuration.md](configuration.md): Terraform resources and decisions before creating a cluster.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): data loss, immutable settings and deletion.
-- [AI docs index](https://docs.gcore.com/edge-ai/llms.txt)
+- [AI docs index](https://docs.gcore.com/edge-ai/llms.txt): every guide.

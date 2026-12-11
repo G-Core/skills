@@ -1,6 +1,6 @@
 # Volumes patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | A data disk for a VM | Regular volume in the VM's region, attached to it | [Create a volume](https://docs.gcore.com/cloud/virtual-instances/volumes/create-a-volume.md), [Manage a volume](https://docs.gcore.com/cloud/virtual-instances/volumes/manage-a-volume.md) |
 | More space | Resize the volume (works while attached to a running VM) | [Manage a volume](https://docs.gcore.com/cloud/virtual-instances/volumes/manage-a-volume.md) |

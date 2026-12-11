@@ -2,7 +2,7 @@
 
 The [IAM API reference](https://docs.gcore.com/api-reference/iam.md) has three groups.
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Log in, refresh a session, read account details | [Account](https://docs.gcore.com/api-reference/iam/account/account-details.md) |
 | Issue, list or revoke an API token | API tokens: [create](https://docs.gcore.com/api-reference/iam/api-tokens/create-api-token.md), [list](https://docs.gcore.com/api-reference/iam/api-tokens/list-api-tokens.md) |

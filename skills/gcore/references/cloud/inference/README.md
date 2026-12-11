@@ -9,4 +9,4 @@ Deploys AI models as managed inference endpoints on Gcore edge GPU nodes, with r
 - [configuration.md](configuration.md): Terraform resources and decisions before deploying.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): quotas, keys, registries and endpoint behavior.
-- [AI docs index](https://docs.gcore.com/edge-ai/llms.txt)
+- [AI docs index](https://docs.gcore.com/edge-ai/llms.txt): every guide.

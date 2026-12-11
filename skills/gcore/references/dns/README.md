@@ -7,8 +7,8 @@ For caching and delivering content use [CDN](../cdn/README.md); a CDN resource n
 ## Start here
 
 - [Getting started with Managed DNS](https://docs.gcore.com/dns/manage-a-dns-zone.md): create a zone and delegate nameservers.
-- [configuration.md](configuration.md): Terraform resources, order, decisions.
 - [api.md](api.md): API groups by task.
+- [configuration.md](configuration.md): Terraform resources, order, decisions.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): apex, reverse zone, DNSSEC and replace pitfalls.
-- [Docs index](https://docs.gcore.com/dns/llms.txt): every guide.
+- [Managed DNS docs index](https://docs.gcore.com/dns/llms.txt): every guide.

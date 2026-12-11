@@ -2,7 +2,7 @@
 
 The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.gcore.com/api-reference/cloud.md). Calls need a project ID and a region ID: [cloud/projects](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md), [regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md).
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Order, list, rebuild, rename or delete a server | [Bare Metal](https://docs.gcore.com/api-reference/cloud/bare-metal/list-bare-metal-servers.md) |
 | Choose an image, including a custom one | [Images](https://docs.gcore.com/api-reference/cloud/images/list-images.md) |

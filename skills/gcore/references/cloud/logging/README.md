@@ -5,8 +5,8 @@ Collect logs from virtual machines and bare metal servers, or any source that ca
 ## Start here
 
 - [Configure logging and view logs](https://docs.gcore.com/cloud/logging-as-a-service/configure-logging-and-view-your-logs.md): namespace, topic, credentials, shipper.
-- [configuration.md](configuration.md): decisions before setup.
 - [api.md](api.md): endpoints.
+- [configuration.md](configuration.md): decisions before setup.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): pitfalls.
-- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt)
+- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt): every guide.

@@ -5,8 +5,8 @@ Use it for a PostgreSQL server that Gcore maintains, with optional replicas for 
 ## Start here
 
 - [Manage a PostgreSQL server](https://docs.gcore.com/cloud/managed-database-postgresql/manage-postgresql-servers.md): create, connect, upgrade and delete, in the portal or through the API.
-- [configuration.md](configuration.md): decisions before creating a cluster.
 - [api.md](api.md): endpoints and the order of calls.
+- [configuration.md](configuration.md): decisions before creating a cluster.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): pitfalls.
-- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt)
+- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt): every guide.

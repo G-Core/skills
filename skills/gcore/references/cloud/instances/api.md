@@ -2,7 +2,7 @@
 
 The cloud API reference is at [docs.gcore.com/api-reference/cloud](https://docs.gcore.com/api-reference/cloud.md). Most calls need a project ID and a region ID; list them with [cloud/projects](https://docs.gcore.com/api-reference/cloud/projects/list-projects.md) and [regions](https://docs.gcore.com/api-reference/cloud/regions/list-regions.md).
 
-| Task | Page |
+| Task | Documentation |
 | --- | --- |
 | Create, resize, or change interfaces of an instance | Instances: [create](https://docs.gcore.com/api-reference/cloud/instances/create-instance.md), [list](https://docs.gcore.com/api-reference/cloud/instances/list-instances.md), [resize](https://docs.gcore.com/api-reference/cloud/instances/resize-instance.md), [attach interface](https://docs.gcore.com/api-reference/cloud/instances/attach-interface.md) |
 | Pick the boot image | [Images](https://docs.gcore.com/api-reference/cloud/images/list-images.md) |

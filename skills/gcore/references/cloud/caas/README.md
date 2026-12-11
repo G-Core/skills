@@ -5,8 +5,8 @@ Run one container image as an autoscaled service without Kubernetes. It is close
 ## Start here
 
 - [Create a container](https://docs.gcore.com/cloud/caas/create-a-container.md): image, port, flavor, autoscaling, in the portal or API.
-- [configuration.md](configuration.md): decisions before creating a container.
 - [api.md](api.md): endpoints and call order.
+- [configuration.md](configuration.md): decisions before creating a container.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): pitfalls.
-- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt)
+- [Edge Cloud docs index](https://docs.gcore.com/cloud/llms.txt): every guide.

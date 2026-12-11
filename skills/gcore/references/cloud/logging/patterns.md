@@ -1,6 +1,6 @@
 # Managed Logging patterns
 
-| Want | Combine | Read |
+| Goal | Combine | Read |
 | --- | --- | --- |
 | Ship files from a server | Filebeat or Fluent Bit with the Kafka endpoint and topic | [Filebeat](https://docs.gcore.com/cloud/logging-as-a-service/install-a-log-shipper/install-and-configure-filebeat.md) |
 | Ship from an existing Fluentd or Logstash pipeline | Kafka output plugin | [Fluentd](https://docs.gcore.com/cloud/logging-as-a-service/install-a-log-shipper/install-and-configure-fluentd.md), [Logstash](https://docs.gcore.com/cloud/logging-as-a-service/install-a-log-shipper/install-and-configure-logstash.md) |

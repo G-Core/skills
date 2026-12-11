@@ -7,8 +7,8 @@ For delivering files through edge servers without custom code use [CDN](../cdn/R
 ## Start here
 
 - [FastEdge overview](https://docs.gcore.com/fastedge/getting-started.md): application types and setup guides by language.
-- [configuration.md](configuration.md): Terraform resources, order, decisions.
 - [api.md](api.md): API groups by task.
+- [configuration.md](configuration.md): Terraform resources, order, decisions.
 - [patterns.md](patterns.md): common setups.
 - [gotchas.md](gotchas.md): header, secret, storage and logging pitfalls.
-- [Docs index](https://docs.gcore.com/fastedge/llms.txt): every guide.
+- [FastEdge docs index](https://docs.gcore.com/fastedge/llms.txt): every guide.
