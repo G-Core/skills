@@ -4,7 +4,7 @@ Terraform provider v2 manages DNS. Create the zone, then record sets in it. The 
 
 | Resource | Use |
 | --- | --- |
-| [`gcore_dns_zone`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/dns_zone.md) | The zone, with SOA settings and DNSSEC switch. |
+| [`gcore_dns_zone`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/dns_zone.md) | The zone, with SOA settings and DNSSEC switch. Read the DNSSEC rows in [gotchas.md](gotchas.md) before you change it. |
 | [`gcore_dns_zone_rrset`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/dns_zone_rrset.md) | A record set in a zone, with optional pickers. |
 | [`gcore_dns_network_mapping`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/dns_network_mapping.md) | CIDR ranges mapped to network tags. |
 

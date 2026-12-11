@@ -4,7 +4,7 @@ Read the linked page before applying a fix.
 
 | Symptom or decision | What to do, and where it is documented |
 | --- | --- |
-| Deleting a project | It permanently removes every resource in it. [Create and manage projects](https://docs.gcore.com/cloud/getting-started/projects/create-a-project.md) |
+| Deleting a project | It permanently removes every resource in it. Confirm with the user first; in Terraform, add `lifecycle { prevent_destroy = true }` to the project. [Create and manage projects](https://docs.gcore.com/cloud/getting-started/projects/create-a-project.md) |
 | Deleting the default project | It cannot be deleted. [Create and manage projects](https://docs.gcore.com/cloud/getting-started/projects/create-a-project.md) |
 | Naming a project | The name has format rules and cannot end with a hyphen. [Create and manage projects](https://docs.gcore.com/cloud/getting-started/projects/create-a-project.md) |
 | Inviting a user | Only Client Administrators and Project Administrators can invite users. [Add users to a project](https://docs.gcore.com/cloud/getting-started/projects/users/add-a-new-user-to-your-project.md) |

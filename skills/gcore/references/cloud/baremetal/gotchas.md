@@ -6,7 +6,7 @@ Read the linked page before applying a fix.
 | --- | --- |
 | Billing continues for a stopped server | A stopped server is still billed; only deleting it stops charges. [About Bare Metal](https://docs.gcore.com/cloud/bare-metal-servers/about-bare-metal-servers.md) |
 | Rebuilding or deleting a server | Rebuild wipes local disk data and deletion cannot be undone. [Manage a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/manage-a-bare-metal-server.md) |
-| Changing `image_id` or `user_data` in Terraform | It rebuilds the server and erases the disks. [Manage a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/manage-a-bare-metal-server.md) |
+| Changing `image_id` or `user_data` in Terraform | It rebuilds the server and erases the disks. Show the plan and get the user's approval first. [Manage a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/manage-a-bare-metal-server.md) |
 | Terraform proposes replacement after import | A `password_wo_version` in the configuration causes it; omit it. [Manage a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/manage-a-bare-metal-server.md) |
 | Power off or hard reboot | They skip OS shutdown, so unsaved data can be lost. [Manage a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/manage-a-bare-metal-server.md) |
 | Adding a sub-interface in the portal | Interfaces are LACP bonds named `bond0`; a portal sub-interface may still need OS configuration. [Manage a Bare Metal server](https://docs.gcore.com/cloud/bare-metal-servers/manage-a-bare-metal-server.md) |

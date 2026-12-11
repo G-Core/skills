@@ -14,7 +14,7 @@ Maps what the user needs to a Gcore product and its reference folder. It holds n
 3. Read `gotchas.md` before you create or change anything. It lists failures the docs warn about.
 4. If the user only asked which product, guide or API page to use, answer from the row and the reference, and stop.
 5. Read the linked guide, API reference or Terraform page, then implement. Gcore changes often, so do not rely on memory for parameters, limits or prices.
-6. On a live account, confirm with the user before you create paid resources or delete or replace anything; deleted data usually cannot be restored. With Terraform, show `terraform plan` first.
+6. On a live account, confirm with the user before you create paid resources or delete or replace anything; deleted data usually cannot be restored. With Terraform, show `terraform plan` first and name every resource it will replace or destroy.
 
 ## What do you need to do?
 
@@ -72,7 +72,7 @@ A solution can combine rows. "Choose it when" gives the deciding condition and t
 | Keep API keys out of edge code | FastEdge | The app needs a secret, optionally with slots for rotation | [fastedge](references/fastedge/patterns.md) |
 | Use feature flags or lookup data at the edge | FastEdge | An Edge Storage store linked to the app can hold the data | [fastedge](references/fastedge/patterns.md) |
 | Host DNS for a domain | Managed DNS | The registrar will delegate the domain's nameservers to Gcore | [dns](references/dns/patterns.md) |
-| Move a domain's DNS from Cloudflare | Managed DNS | You can export the zone file and switch nameservers | [dns](references/dns/patterns.md) |
+| Move a domain's DNS from Cloudflare | Managed DNS | You can export the zone file, remove the DS record and switch nameservers | [dns](references/dns/patterns.md) |
 | Alias the zone apex to another name | Managed DNS | The apex needs a CNAME; use CNAME flattening | [dns](references/dns/patterns.md) |
 | Send users to the nearest or weighted server | Managed DNS | The record set should use pickers for dynamic answers | [dns](references/dns/patterns.md) |
 | Drop dead servers from DNS answers | Managed DNS | You want DNS failover; for health checks behind one address use Load Balancers | [dns](references/dns/patterns.md) |

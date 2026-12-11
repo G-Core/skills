@@ -1,6 +1,6 @@
 # Volumes configuration
 
-Terraform provider v2 resources. Create the volume first, then the snapshot; attach a volume by setting `instance_id_to_attach_to` on it, or reference it from the instance.
+Terraform provider v2 resources. Create the volume first, then the snapshot; attach a volume by setting `instance_id_to_attach_to` on it, or reference it from the instance. Changing `instance_id_to_attach_to` later replaces the volume, so attach volumes with data from the instance.
 
 - [`gcore_cloud_volume`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_volume.md): boot or data volume; can attach, resize and retype; supports import.
 - [`gcore_cloud_volume_snapshot`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_volume_snapshot.md): point-in-time copy of a volume. Restore by creating a volume with `source` set to snapshot.

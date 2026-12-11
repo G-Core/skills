@@ -4,7 +4,7 @@ Read the linked page before applying a fix.
 
 | Symptom or decision | What to do, and where it is documented |
 | --- | --- |
-| Changing `user_data` on an existing instance | It runs on first boot only; a change applies only when the instance is recreated. [Customize the initial setup](https://docs.gcore.com/cloud/virtual-instances/customize-initial-setup-for-your-instance.md) |
+| Changing `user_data` on an existing instance | It runs on first boot only; a change applies only when the instance is recreated. In Terraform, check whether the plan replaces the instance. [Customize the initial setup](https://docs.gcore.com/cloud/virtual-instances/customize-initial-setup-for-your-instance.md) |
 | Creating a Windows instance | It needs a password; the request accepts `password` or `user_data`, not both. [Create a virtual instance](https://docs.gcore.com/cloud/virtual-instances/create-an-instance.md) |
 | Boot volume remains after removing the instance from Terraform | It is not deleted; remove the `gcore_cloud_volume` as well. [Create a virtual instance](https://docs.gcore.com/cloud/virtual-instances/create-an-instance.md) |
 | Password login on a private-subnet-only instance | Enable DHCP in the subnet. [Create a virtual instance](https://docs.gcore.com/cloud/virtual-instances/create-an-instance.md) |
