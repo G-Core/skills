@@ -69,4 +69,27 @@ Copy `skills/gcore/`, including `references/`, into your agent's skill directory
 | --- | --- |
 | [gcore](skills/gcore/SKILL.md) | Choose a Gcore product and find its guides, API reference and Terraform resources |
 
+## MCP Server
+
+Gcore's [MCP server][gcore-mcp-server] runs locally: your agent starts it with `uvx`,
+and it calls the Gcore API with your API key.
+
+| Server | Purpose |
+| --- | --- |
+| [gcore][gcore-mcp-server] | Manage Gcore resources (Cloud, CDN, DNS, WAAP, Storage, Streaming, FastEdge, IAM, Security) through the Gcore API |
+
+You need [`uv`][uv] and a [Gcore API key][gcore-api-key].
+For example, in Claude Code:
+
+```sh
+claude mcp add gcore -s user -e 'GCORE_API_KEY=${GCORE_API_KEY}' \
+  -- uvx --from "gcore-mcp-server@git+https://github.com/G-Core/gcore-mcp-server.git" gcore-mcp-server
+```
+
+For other agents, see the server's [Quickstart][gcore-mcp-quickstart].
+
 [agent-skills]: https://agentskills.io
+[gcore-mcp-server]: https://github.com/G-Core/gcore-mcp-server
+[gcore-mcp-quickstart]: https://github.com/G-Core/gcore-mcp-server#quickstart
+[uv]: https://docs.astral.sh/uv/getting-started/installation/
+[gcore-api-key]: https://docs.gcore.com/account-settings/api-tokens#create-an-api-token
