@@ -1,6 +1,6 @@
 # Container as a Service
 
-Run one container image as an autoscaled service without Kubernetes. It is closed to new customers and planned for deprecation in its current form; read [About container as a service](https://docs.gcore.com/cloud/caas.md) for access first. For a cluster, use [Kubernetes](../managed-kubernetes/README.md); for a server you manage, use [virtual machines](../instances/README.md).
+Run one container image as an autoscaled service without Kubernetes. It is closed to new customers and planned for deprecation in its current form; read [About container as a service](https://docs.gcore.com/cloud/caas.md) for access first. For a cluster, use [Kubernetes](../k8s/README.md); for a server you manage, use [virtual machines](../instances/README.md).
 
 ## Start here
 

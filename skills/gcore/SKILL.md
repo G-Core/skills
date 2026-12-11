@@ -24,18 +24,18 @@ Find the row closest to the task. A product appears in several rows, and a solut
 | Configure a new server at first boot | Virtual Machines | You want packages, users or network set through cloud-init user data | [cloud/instances](references/cloud/instances/patterns.md) |
 | Keep servers apart so one host failure spares others | Virtual Machines | You need anti-affinity placement; for low latency between VMs use affinity | [cloud/instances](references/cloud/instances/patterns.md) |
 | Get high network throughput from a server | Virtual Machines | You need a network optimised flavor | [cloud/instances](references/cloud/instances/patterns.md) |
-| Rent a whole physical server | Bare Metal | The workload needs a physical server with no other tenants; otherwise use Virtual Machines | [cloud/bare-metal](references/cloud/bare-metal/README.md) |
-| Put a physical server on a private network with VMs | Bare Metal | The server must share a private network with VMs | [cloud/bare-metal](references/cloud/bare-metal/patterns.md) |
+| Rent a whole physical server | Bare Metal | The workload needs a physical server with no other tenants; otherwise use Virtual Machines | [cloud/baremetal](references/cloud/baremetal/README.md) |
+| Put a physical server on a private network with VMs | Bare Metal | The server must share a private network with VMs | [cloud/baremetal](references/cloud/baremetal/patterns.md) |
 | Boot a server from my own operating system | Images | You supply the OS; for a stock OS pick a public image at creation | [cloud/images](references/cloud/images/patterns.md) |
 | Clone a configured server | Images | You want a reusable image made from an existing VM's boot volume | [cloud/images](references/cloud/images/patterns.md) |
 | Add a data disk to a server | Volumes and snapshots | You need block storage under a VM; Bare Metal cannot attach external volumes | [cloud/volumes](references/cloud/volumes/patterns.md) |
 | Back up a disk on a schedule | Volumes and snapshots | You want snapshots on a schedule with a retention count | [cloud/volumes](references/cloud/volumes/patterns.md) |
 | Share one directory between many servers | File shares | Several VMs, Bare Metal servers or pods must mount the same NFS storage | [cloud/file-shares](references/cloud/file-shares/patterns.md) |
 | Give Kubernetes pods shared ReadWriteMany storage | File shares | Pods need NFS-backed shared volumes; see Kubernetes for the cluster side | [cloud/file-shares](references/cloud/file-shares/patterns.md) |
-| Store files in an S3-compatible bucket | Object Storage | An app needs buckets read with S3 tools | [object-storage](references/object-storage/patterns.md) |
-| Let a partner upload files over SFTP | Object Storage | You need SFTP storage with an SSH key rather than S3 | [object-storage](references/object-storage/patterns.md) |
-| Make stored objects undeletable for a period | Object Storage | The bucket was created with Object Lock | [object-storage](references/object-storage/patterns.md) |
-| Delete old objects or share a private file briefly | Object Storage | You want lifecycle rules or temporary links on a bucket | [object-storage](references/object-storage/patterns.md) |
+| Store files in an S3-compatible bucket | Object Storage | An app needs buckets read with S3 tools | [storage](references/storage/patterns.md) |
+| Let a partner upload files over SFTP | Object Storage | You need SFTP storage with an SSH key rather than S3 | [storage](references/storage/patterns.md) |
+| Make stored objects undeletable for a period | Object Storage | The bucket was created with Object Lock | [storage](references/storage/patterns.md) |
+| Delete old objects or share a private file briefly | Object Storage | You want lifecycle rules or temporary links on a bucket | [storage](references/storage/patterns.md) |
 | Give private servers internet access | Networking | VMs on a private subnet need a router with an external gateway | [cloud/networks](references/cloud/networks/patterns.md) |
 | Give a private server a public address | Networking | You need a floating IP on a VM's port | [cloud/networks](references/cloud/networks/patterns.md) |
 | Keep a public IP when a server is replaced | Networking | The address must outlive the instance or load balancer; use a reserved IP | [cloud/networks](references/cloud/networks/patterns.md) |
@@ -44,18 +44,18 @@ Find the row closest to the task. A product appears in several rows, and a solut
 | Terminate HTTPS in front of my servers | Load Balancers | The balancer should hold the certificate, which comes from Secrets Manager | [cloud/load-balancers](references/cloud/load-balancers/patterns.md) |
 | Serve several domains from one HTTPS listener | Load Balancers | You want several certificates on one listener with SNI | [cloud/load-balancers](references/cloud/load-balancers/patterns.md) |
 | Expose a Kubernetes Service with a public address | Load Balancers | A Service of type LoadBalancer should create the balancer, set by annotations | [cloud/load-balancers](references/cloud/load-balancers/patterns.md) |
-| Run a managed Kubernetes cluster | Managed Kubernetes | You want managed clusters with worker pools on VMs or Bare Metal | [cloud/managed-kubernetes](references/cloud/managed-kubernetes/README.md) |
-| Scale cluster nodes with load | Managed Kubernetes | A worker pool needs minimum and maximum node counts | [cloud/managed-kubernetes](references/cloud/managed-kubernetes/patterns.md) |
-| Give a user limited access to a cluster | Managed Kubernetes | The user should get a namespace-scoped ServiceAccount and kubeconfig | [cloud/managed-kubernetes](references/cloud/managed-kubernetes/patterns.md) |
-| Run one container image with autoscaling, no cluster | Container as a Service | Closed to new customers; otherwise use Kubernetes for clusters or VMs | [cloud/container-as-a-service](references/cloud/container-as-a-service/README.md) |
-| Run a function on demand without servers | Function as a Service | Closed to new customers; for code near users use FastEdge | [cloud/function-as-a-service](references/cloud/function-as-a-service/README.md) |
-| Store private container images | Container Registry | CaaS, Kubernetes or Everywhere Inference must pull private images | [cloud/container-registry](references/cloud/container-registry/patterns.md) |
-| Run a PostgreSQL database Gcore maintains | Managed PostgreSQL | You want no host management; beta service; for full host control use a VM | [cloud/managed-postgresql](references/cloud/managed-postgresql/README.md) |
-| Search server logs in a dashboard | Managed Logging | You ship logs from VMs, Bare Metal or Kafka sources; not for metrics | [cloud/managed-logging](references/cloud/managed-logging/README.md) |
+| Run a managed Kubernetes cluster | Managed Kubernetes | You want managed clusters with worker pools on VMs or Bare Metal | [cloud/k8s](references/cloud/k8s/README.md) |
+| Scale cluster nodes with load | Managed Kubernetes | A worker pool needs minimum and maximum node counts | [cloud/k8s](references/cloud/k8s/patterns.md) |
+| Give a user limited access to a cluster | Managed Kubernetes | The user should get a namespace-scoped ServiceAccount and kubeconfig | [cloud/k8s](references/cloud/k8s/patterns.md) |
+| Run one container image with autoscaling, no cluster | Container as a Service | Closed to new customers; otherwise use Kubernetes for clusters or VMs | [cloud/caas](references/cloud/caas/README.md) |
+| Run a function on demand without servers | Function as a Service | Closed to new customers; for code near users use FastEdge | [cloud/faas](references/cloud/faas/README.md) |
+| Store private container images | Container Registry | CaaS, Kubernetes or Everywhere Inference must pull private images | [cloud/registries](references/cloud/registries/patterns.md) |
+| Run a PostgreSQL database Gcore maintains | Managed PostgreSQL | You want no host management; beta service; for full host control use a VM | [cloud/databases](references/cloud/databases/README.md) |
+| Search server logs in a dashboard | Managed Logging | You ship logs from VMs, Bare Metal or Kafka sources; not for metrics | [cloud/logging](references/cloud/logging/README.md) |
 | Train or fine-tune a model on GPUs | GPU Cloud | You manage dedicated GPU clusters, virtual or bare metal | [cloud/gpu](references/cloud/gpu/README.md) |
 | Run cheap interruptible batch jobs on GPUs | GPU Cloud | The job tolerates interruption and can use spot bare metal | [cloud/gpu](references/cloud/gpu/patterns.md) |
-| Serve a model without managing GPUs | Everywhere Inference | You want a managed inference endpoint; to train or run your own GPU servers use GPU Cloud | [cloud/everywhere-inference](references/cloud/everywhere-inference/README.md) |
-| Call a deployed model from code | Everywhere Inference | Your code can use an OpenAI-compatible endpoint | [cloud/everywhere-inference](references/cloud/everywhere-inference/patterns.md) |
+| Serve a model without managing GPUs | Everywhere Inference | You want a managed inference endpoint; to train or run your own GPU servers use GPU Cloud | [cloud/inference](references/cloud/inference/README.md) |
+| Call a deployed model from code | Everywhere Inference | Your code can use an OpenAI-compatible endpoint | [cloud/inference](references/cloud/inference/patterns.md) |
 | Speed up a website | CDN | Content comes from an origin and should be delivered through edge servers | [cdn](references/cdn/patterns.md) |
 | Serve HTTPS on a custom CDN domain | CDN | A CDN resource needs a certificate attached | [cdn](references/cdn/patterns.md) |
 | Deliver files stored in Gcore storage | CDN | The origin is a bucket; the files live in Object Storage | [cdn](references/cdn/patterns.md) |
@@ -76,8 +76,8 @@ Find the row closest to the task. A product appears in several rows, and a solut
 | Protect a website or API from attacks | WAAP | The threat is layer 7 traffic; for network-level attacks use DDoS Protection | [waap](references/waap/README.md) |
 | Roll out web protection without blocking real users | WAAP | You want Monitoring mode first, then switch to Protection | [waap](references/waap/patterns.md) |
 | Block or allow specific IPs for a site | WAAP | A firewall rule on the protected domain fits | [waap](references/waap/patterns.md) |
-| Stop volumetric attacks on servers | DDoS Protection | The attack is network-level and you have a routable prefix; one TCP or UDP service uses Edge Proxy, web apps use WAAP | [ddos-protection](references/ddos-protection/README.md) |
-| Protect my own network prefix from attacks | DDoS Protection | You will use Advanced protection through a GRE tunnel | [ddos-protection](references/ddos-protection/patterns.md) |
+| Stop volumetric attacks on servers | DDoS Protection | The attack is network-level and you have a routable prefix; one TCP or UDP service uses Edge Proxy, web apps use WAAP | [security](references/security/README.md) |
+| Protect my own network prefix from attacks | DDoS Protection | You will use Advanced protection through a GRE tunnel | [security](references/security/patterns.md) |
 | Store a TLS certificate for a load balancer | Secrets Manager | HTTPS load balancers must use it; docs cover only this use | [cloud/secrets](references/cloud/secrets/patterns.md) |
 | Separate teams or environments | Projects and cloud access | Resources need grouping for access control and billing | [cloud/projects](references/cloud/projects/patterns.md) |
 | Give a colleague access to one project | Projects and cloud access | You want a project role; for account-wide users use IAM | [cloud/projects](references/cloud/projects/patterns.md) |

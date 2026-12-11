@@ -1,6 +1,6 @@
 # DDoS Protection
 
-Network-level protection against volumetric attacks. Basic protection applies automatically to Gcore-hosted resources; Advanced protection filters whole networks through a GRE tunnel, or Bare Metal servers through the cloud. For attacks on a web application or API, see [WAAP](../waap/README.md). For protecting Bare Metal, see also [Bare Metal](../cloud/bare-metal/README.md).
+Network-level protection against volumetric attacks. Basic protection applies automatically to Gcore-hosted resources; Advanced protection filters whole networks through a GRE tunnel, or Bare Metal servers through the cloud. For attacks on a web application or API, see [WAAP](../waap/README.md). For protecting Bare Metal, see also [Bare Metal](../cloud/baremetal/README.md).
 
 ## Start here
 

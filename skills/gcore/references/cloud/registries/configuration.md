@@ -2,7 +2,7 @@
 
 No Terraform resource in provider v2. Use the [API](api.md).
 
-Order: registry first, then a user, then push images. Consumers such as [Container as a Service](../container-as-a-service/README.md) need the user credentials stored as a pull secret ([Use a private registry](https://docs.gcore.com/cloud/caas/use-a-private-registry.md)).
+Order: registry first, then a user, then push images. Consumers such as [Container as a Service](../caas/README.md) need the user credentials stored as a pull secret ([Use a private registry](https://docs.gcore.com/cloud/caas/use-a-private-registry.md)).
 
 | Decision | Documentation |
 | --- | --- |

@@ -144,9 +144,12 @@ def check_skills():
             features = sorted(d for d in product.iterdir() if d.is_dir())
             if features and any(f.is_file() for f in product.iterdir()):
                 err(product, "holds both files and feature folders; use one or the other")
+            # name folders after the Stainless resource keys in stlc-config, in kebab-case
+            # (cloud.load_balancers -> cloud/load-balancers); a product that spans several
+            # resources keeps one folder named after its main resource (cloud/networks)
             for folder in features or [product]:
                 if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name):
-                    err(folder, "folder name must use lowercase letters, digits and hyphens, following the API reference naming rules in README.md")
+                    err(folder, "folder name must be the Stainless resource key in kebab-case: lowercase letters, digits and hyphens")
                 if any(d.is_dir() for d in folder.iterdir()):
                     err(folder, "references nest two levels at most: <product>/<feature>")
                 missing = REFERENCE_FILES - {f.name for f in folder.iterdir()}

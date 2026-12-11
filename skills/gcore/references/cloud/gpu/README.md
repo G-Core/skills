@@ -1,6 +1,6 @@
 # GPU Cloud
 
-Dedicated GPU clusters, virtual or bare metal, for training, fine-tuning and HPC. Choose it when you manage the servers. To serve a model without managing GPUs, use [Everywhere Inference](../everywhere-inference/README.md). For non-GPU servers, see [Virtual Machines](../instances/README.md) or [Bare Metal](../bare-metal/README.md).
+Dedicated GPU clusters, virtual or bare metal, for training, fine-tuning and HPC. Choose it when you manage the servers. To serve a model without managing GPUs, use [Everywhere Inference](../inference/README.md). For non-GPU servers, see [Virtual Machines](../instances/README.md) or [Bare Metal](../baremetal/README.md).
 
 ## Start here
 

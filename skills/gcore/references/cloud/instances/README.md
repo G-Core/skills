@@ -1,6 +1,6 @@
 # Virtual Machines
 
-Use Virtual Machines (instances) for general-purpose Linux or Windows compute. For a dedicated physical host choose [Bare Metal](../bare-metal/README.md); for block storage on its own see [Volumes](../volumes/README.md), and for custom OS images see [Images](../images/README.md).
+Use Virtual Machines (instances) for general-purpose Linux or Windows compute. For a dedicated physical host choose [Bare Metal](../baremetal/README.md); for block storage on its own see [Volumes](../volumes/README.md), and for custom OS images see [Images](../images/README.md).
 
 ## Start here
 

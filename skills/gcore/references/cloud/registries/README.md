@@ -1,6 +1,6 @@
 # Container Registry
 
-A private registry for Docker images and OCI artifacts used by Gcore products. Use it when [Container as a Service](../container-as-a-service/README.md), [Kubernetes](../managed-kubernetes/README.md) or [Everywhere Inference](../everywhere-inference/README.md) must pull private images. Read [Container registry](https://docs.gcore.com/cloud/container-registry.md) for the product overview.
+A private registry for Docker images and OCI artifacts used by Gcore products. Use it when [Container as a Service](../caas/README.md), [Kubernetes](../k8s/README.md) or [Everywhere Inference](../inference/README.md) must pull private images. Read [Container registry](https://docs.gcore.com/cloud/container-registry.md) for the product overview.
 
 ## Start here
 

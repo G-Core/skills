@@ -1,6 +1,6 @@
 # Load Balancers
 
-Distribute TCP, UDP or HTTP(S) traffic across VM, Bare Metal or other backends, with health checks and TLS termination. A balancer is built from a listener, a pool and pool members. TLS certificates come from [Secrets Manager](../secrets/README.md). Inside Managed Kubernetes, Services create balancers for you: see [cloud/managed-kubernetes](../managed-kubernetes/README.md). For addresses and networks see [cloud/networks](../networks/README.md).
+Distribute TCP, UDP or HTTP(S) traffic across VM, Bare Metal or other backends, with health checks and TLS termination. A balancer is built from a listener, a pool and pool members. TLS certificates come from [Secrets Manager](../secrets/README.md). Inside Managed Kubernetes, Services create balancers for you: see [cloud/managed-kubernetes](../k8s/README.md). For addresses and networks see [cloud/networks](../networks/README.md).
 
 ## Start here
 
