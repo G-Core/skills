@@ -1,6 +1,6 @@
 # File shares
 
-Shared NFS storage mounted by several VMs, Bare Metal servers or Kubernetes pods at once. See [About file shares](https://docs.gcore.com/cloud/file-shares/about-file-shares.md) for how it differs from object storage. For one disk per instance use volumes; for Kubernetes persistent volumes with ReadWriteMany see [cloud/k8s](../k8s/README.md). Network setup is in [cloud/networks](../networks/README.md).
+Shared NFS storage mounted by several VMs, Bare Metal servers or Kubernetes pods at once. See [About file shares](https://docs.gcore.com/cloud/file-shares/about-file-shares.md) for how it differs from object storage. For one disk per instance use volumes; for Kubernetes persistent volumes with ReadWriteMany see [cloud/managed-kubernetes](../managed-kubernetes/README.md). Network setup is in [cloud/networks](../networks/README.md).
 
 ## Start here
 

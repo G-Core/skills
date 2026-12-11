@@ -1,6 +1,6 @@
 # Container as a Service configuration
 
-No Terraform resource in provider v2. Use the [API](api.md). For a private image, create the [Container Registry](../registries/README.md) first.
+No Terraform resource in provider v2. Use the [API](api.md). For a private image, create the [Container Registry](../container-registry/README.md) first.
 
 | Decision | Documentation |
 | --- | --- |

@@ -1,6 +1,6 @@
 # WAAP
 
-Web application and API protection for a domain: policies, custom and advanced rules, IP firewall, bot management and API discovery. Choose it for layer 7 traffic. For network-level attacks on servers, see [DDoS Protection](../security/README.md); WAAP also has its own [L7 DDoS mode](https://docs.gcore.com/waap/ddos-protection.md).
+Web application and API protection for a domain: policies, custom and advanced rules, IP firewall, bot management and API discovery. Choose it for layer 7 traffic. For network-level attacks on servers, see [DDoS Protection](../ddos-protection/README.md); WAAP also has its own [L7 DDoS mode](https://docs.gcore.com/waap/ddos-protection.md).
 
 ## Start here
 

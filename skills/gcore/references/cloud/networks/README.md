@@ -1,6 +1,6 @@
 # Networking
 
-Private networks, subnets, routers, floating and reserved IPs, and security groups for cloud resources. Pick the address type first: see [Difference between virtual, floating, and reserved IP addresses](https://docs.gcore.com/cloud/networking/ip-address/difference-between-virtual-floating-and-reserved-ip-addresses.md). Security groups do not apply to Bare Metal servers. For traffic distribution use [load balancers](../load_balancers/README.md).
+Private networks, subnets, routers, floating and reserved IPs, and security groups for cloud resources. Pick the address type first: see [Difference between virtual, floating, and reserved IP addresses](https://docs.gcore.com/cloud/networking/ip-address/difference-between-virtual-floating-and-reserved-ip-addresses.md). Security groups do not apply to Bare Metal servers. For traffic distribution use [load balancers](../load-balancers/README.md).
 
 ## Start here
 

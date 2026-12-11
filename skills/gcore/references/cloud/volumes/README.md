@@ -1,6 +1,6 @@
 # Volumes and snapshots
 
-Use volumes for block storage under a Virtual Machine: the boot disk, extra data disks, and snapshots of both. For shared file storage or object storage see [File shares](../file_shares/README.md) and [Object Storage](../../storage/README.md). Bare Metal servers cannot attach external volumes; see [Bare Metal](../baremetal/README.md).
+Use volumes for block storage under a Virtual Machine: the boot disk, extra data disks, and snapshots of both. For shared file storage or object storage see [File shares](../file-shares/README.md) and [Object Storage](../../object-storage/README.md). Bare Metal servers cannot attach external volumes; see [Bare Metal](../bare-metal/README.md).
 
 ## Start here
 

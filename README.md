@@ -62,11 +62,28 @@ skills/
   gcore/
     SKILL.md                        need-to-product map and tool chooser
     references/<product>/<feature>/ README, api, configuration, patterns, gotchas
-                                    (cloud/instances, cloud/baremetal, ...; cdn, dns, ...)
+                                    (cloud/instances, cloud/managed-kubernetes, ...; cdn, dns, ...)
   gcore-cloud/ gcore-cdn/ gcore-dns/
 scripts/validate.py                 structure, size and link checks
 ```
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: link to the docs, do not copy them.
+Link to the docs; do not copy them.
+
+Name reference folders after the API reference paths, using lowercase letters, digits and hyphens.
+Use the API reference sources in the `product-documentation` repository:
+`api-reference/overview.mdx`, `api-reference/cloud.mdx`, and the OpenAPI sources linked from `docs.json`.
+For example, `/api-reference/iam` maps to `references/iam/`, and
+`/api-reference/cloud/managed-kubernetes` maps to `references/cloud/managed-kubernetes/`.
+Use `cloud/instances` and `cloud/networks`, matching the API groups.
+Use these product-name exceptions to the API reference paths:
+
+| Reference folder | API reference path |
+| --- | --- |
+| `cloud/container-registry` | `cloud/registry` |
+| `object-storage` | `storage` |
+| `cloud/managed-logging` | `cloud/logging` |
+
+The combined GPU reference uses `cloud/gpu`, matching the GPU section of the Cloud API overview.
+Keep SDK identifiers and endpoint details in `api.md`.

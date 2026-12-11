@@ -1,6 +1,6 @@
 # Secrets Manager
 
-Stores TLS certificates and private keys in a cloud region so HTTPS [load balancers](../load_balancers/README.md) can use them. The documentation covers this use only; for other secrets check the [API reference](https://docs.gcore.com/api-reference/cloud/secrets.md) before assuming support.
+Stores TLS certificates and private keys in a cloud region so HTTPS [load balancers](../load-balancers/README.md) can use them. The documentation covers this use only; for other secrets check the [API reference](https://docs.gcore.com/api-reference/cloud/secrets.md) before assuming support.
 
 ## Start here
 

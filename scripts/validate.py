@@ -145,8 +145,8 @@ def check_skills():
             if features and any(f.is_file() for f in product.iterdir()):
                 err(product, "holds both files and feature folders; use one or the other")
             for folder in features or [product]:
-                if not re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)*", folder.name):
-                    err(folder, "folder name must be lowercase letters, digits and underscores, as the SDKs name the resource")
+                if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name):
+                    err(folder, "folder name must use lowercase letters, digits and hyphens, following the API reference naming rules in README.md")
                 if any(d.is_dir() for d in folder.iterdir()):
                     err(folder, "references nest two levels at most: <product>/<feature>")
                 missing = REFERENCE_FILES - {f.name for f in folder.iterdir()}

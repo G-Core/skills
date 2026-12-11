@@ -1,6 +1,6 @@
 # Managed Kubernetes
 
-Managed clusters with worker node pools on virtual machines or Bare Metal, autoscaling and Gcore-integrated load balancers and storage. See [About Gcore Managed Kubernetes](https://docs.gcore.com/cloud/kubernetes/about-gcore-kubernetes.md) for what Gcore runs and what you run. Cluster networking uses [cloud/networks](../networks/README.md), Services of type LoadBalancer create [load balancers](../load_balancers/README.md), and shared volumes use [file shares](../file_shares/README.md).
+Managed clusters with worker node pools on virtual machines or Bare Metal, autoscaling and Gcore-integrated load balancers and storage. See [About Gcore Managed Kubernetes](https://docs.gcore.com/cloud/kubernetes/about-gcore-kubernetes.md) for what Gcore runs and what you run. Cluster networking uses [cloud/networks](../networks/README.md), Services of type LoadBalancer create [load balancers](../load-balancers/README.md), and shared volumes use [file shares](../file-shares/README.md).
 
 ## Start here
 
