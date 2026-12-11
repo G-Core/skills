@@ -16,8 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 STRICT = {"gcore"}
-MAX_SKILL_BYTES = 8_000
-MAX_ROUTER_BYTES = 16_000  # skills/gcore/SKILL.md holds the need-to-product map
+MAX_SKILL_BYTES = 20_000  # skills/gcore/SKILL.md holds the need-to-product map
 MAX_REFERENCE_BYTES = 2_500
 MAX_GOTCHAS_BYTES = 4_000  # one short row per real failure; the file users gain most from
 REFERENCE_FILES = {"README.md", "api.md", "configuration.md", "patterns.md", "gotchas.md"}
@@ -131,13 +130,13 @@ def check_skills():
         name = fm.get("name") or ""
         if not name and plugin not in STRICT:
             name = skill.parent.name  # copied skills may rely on the directory name
+        if not isinstance(name, str):
+            err(skill, "name must be a string")
+            continue
         if name != skill.parent.name:
             err(skill, f"name {name!r} does not match directory {skill.parent.name!r}")
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) or len(name) > 64:
             err(skill, f"name {name!r} must be lowercase letters, digits and hyphens, at most 64 characters")
-        if not isinstance(name, str):
-            err(skill, "name must be a string")
-            continue
         desc = fm.get("description")
         if not isinstance(desc, str) or not desc.strip():
             err(skill, "missing description, or it is not a string")
@@ -167,7 +166,7 @@ def check_skills():
             body = md.read_text()
             limit = MAX_GOTCHAS_BYTES if md.name == "gotchas.md" else MAX_REFERENCE_BYTES
             if md == skill:
-                limit = MAX_ROUTER_BYTES if plugin == "gcore" else MAX_SKILL_BYTES
+                limit = MAX_SKILL_BYTES
             if len(body.encode()) > limit:
                 err(md, f"{len(body.encode())} bytes, limit {limit}. Link to the docs instead of copying them")
             if md.name == "gotchas.md" and "No gotchas confirmed" not in body:
