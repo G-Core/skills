@@ -1,6 +1,6 @@
 # Function as a Service
 
-Run code on demand in a cloud region without managing servers. Cloud Functions is closed to new customers and planned for deprecation in its current form; check [About Function as a Service](https://docs.gcore.com/cloud/faas/about-function-as-a-service.md) for access before designing around it. For code that runs close to users, see [FastEdge](../../fastedge/README.md). To run a container image, see [Container as a Service](../caas/README.md).
+Run code on demand in a cloud region without managing servers. Function as a Service is closed to new customers and planned for deprecation in its current form. Check [About Function as a Service](https://docs.gcore.com/cloud/faas/about-function-as-a-service.md) for access before you design around it. New users choose [FastEdge](../../fastedge/README.md). To run a container image, see [Container as a Service](../caas/README.md).
 
 ## Start here
 

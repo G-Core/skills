@@ -1,6 +1,6 @@
 # FastEdge
 
-Use FastEdge to run WebAssembly code at the edge, either as an HTTP application that answers requests or as a CDN application that changes requests and responses inside a CDN resource. Read the [overview](https://docs.gcore.com/fastedge/getting-started.md) to pick the application type and language before writing code.
+Use FastEdge to run WebAssembly code at the edge. An HTTP application answers requests; a CDN application changes requests and responses inside a CDN resource. Read the [overview](https://docs.gcore.com/fastedge/getting-started.md) to pick the application type and language before writing code.
 
 For delivering files through edge servers without custom code use [CDN](../cdn/README.md).
 

@@ -2,7 +2,7 @@
 
 Use Managed DNS to publish authoritative DNS for a domain whose nameservers are delegated to Gcore, with optional dynamic answers, healthchecks and DNSSEC. Read [Getting started](https://docs.gcore.com/dns/manage-a-dns-zone.md) first: records only resolve after the registrar delegates the domain.
 
-For caching and delivering content use [CDN](../cdn/README.md); a CDN resource needs a DNS record at your DNS provider, and DNS can [link a record to a CDN resource](https://docs.gcore.com/dns/dns-records/advanced-managing/cdn-integration.md).
+For caching and delivering content use [CDN](../cdn/README.md). A CDN resource needs a DNS record, and Managed DNS can [link a record to a CDN resource](https://docs.gcore.com/dns/dns-records/advanced-managing/cdn-integration.md).
 
 ## Start here
 
