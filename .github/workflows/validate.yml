@@ -14,9 +14,6 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Randomize nightly start by up to five minutes
-        if: github.event_name == 'schedule'
-        run: sleep "$((RANDOM % 300))"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
