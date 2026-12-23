@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "47 1 * * *"
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "22"
       # --strict also fails on warnings, such as an unknown manifest key
-      # don't pin the version: the weekly run should catch rules that new Claude Code releases add
+      # don't pin the version: the nightly run should catch rules that new Claude Code releases add
       - name: Claude Code manifests
         run: npx -y @anthropic-ai/claude-code@latest plugin validate . --strict
       # Cursor has no CLI validator; its plugin repository checks manifests with these schemas
