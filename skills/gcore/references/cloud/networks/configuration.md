@@ -7,7 +7,7 @@ Terraform resources (provider v2). Create them in this order: network, subnet, r
 | [`gcore_cloud_network`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_network.md) | The network. |
 | [`gcore_cloud_network_subnet`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_network_subnet.md) | Address range, DHCP, DNS, host routes, gateway. |
 | [`gcore_cloud_network_router`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_network_router.md) | External gateway, subnet interfaces, static routes. |
-| [`gcore_cloud_reserved_fixed_ip`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_reserved_fixed_ip.md) | Static address that outlives its instance; also used as a VIP. |
+| [`gcore_cloud_port`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_port.md) | Network interface that reserves one or more IP addresses, including virtual IPs (VIPs). |
 | [`gcore_cloud_floating_ip`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_floating_ip.md) | Public address mapped to a private port. |
 | [`gcore_cloud_security_group`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_security_group.md) | Firewall group. |
 | [`gcore_cloud_security_group_rule`](https://raw.githubusercontent.com/G-Core/terraform-provider-gcore/v2/docs/resources/cloud_security_group_rule.md) | One rule in a group. |
